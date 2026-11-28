@@ -16,6 +16,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.dao.EmptyResultDataAccessException;
 
 import pe.ferreteria.backendweb.dao.ClienteWebDAO;
+import pe.ferreteria.backendweb.servicio.ClienteWebService;
+import pe.ferreteria.backendweb.servicio.RecuperacionPasswordService;
 
 class RecuperacionPasswordServiceTest {
 

@@ -8,7 +8,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import jakarta.servlet.http.HttpSession;
-
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
@@ -22,15 +22,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import pe.ferreteria.backendweb.servicio.ClienteWebService;
-
+import pe.ferreteria.backendweb.servicio.LimiteIntentosLoginService;
 @RestController
 @RequestMapping("/api/clientes-web")
 public class ClienteWebController {
 
-    private final ClienteWebService clienteWebService;
+       private final ClienteWebService clienteWebService;
+    private final LimiteIntentosLoginService limiteIntentos;
 
-    public ClienteWebController(ClienteWebService clienteWebService) {
+    public ClienteWebController(ClienteWebService clienteWebService,
+            LimiteIntentosLoginService limiteIntentos) {
         this.clienteWebService = clienteWebService;
+        this.limiteIntentos = limiteIntentos;
     }
 
     // REGISTRO
@@ -82,10 +85,11 @@ public class ClienteWebController {
         }
     }
 
-    // INICIO DE SESIÓN
+        // INICIO DE SESIÓN
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> iniciarSesion(
             @RequestBody RegistroRequest datos,
+            HttpServletRequest solicitud,
             HttpSession sesion) {
 
         if (datos == null || datos.correo() == null || datos.password() == null) {
@@ -97,6 +101,14 @@ public class ClienteWebController {
 
         String correo = datos.correo().trim().toLowerCase(Locale.ROOT);
 
+        // Demasiados fallos seguidos: no se revisa ni la contraseña
+        if (limiteIntentos.estaBloqueado(correo)) {
+            return respuesta(
+                    HttpStatus.TOO_MANY_REQUESTS,
+                    "Demasiados intentos fallidos. Intenta de nuevo en 15 minutos."
+            );
+        }
+
         try {
             Map<String, Object> cuenta =
                     clienteWebService.buscarCuentaPorCorreo(correo);
@@ -104,6 +116,7 @@ public class ClienteWebController {
             String hash = (String) cuenta.get("password_hash");
 
             if (!clienteWebService.verificarPassword(datos.password(), hash)) {
+                limiteIntentos.registrarFallo(correo);
                 return respuesta(
                         HttpStatus.UNAUTHORIZED,
                         "Correo o contraseña incorrectos."
@@ -112,6 +125,11 @@ public class ClienteWebController {
 
             int idClienteWeb =
                     ((Number) cuenta.get("id_cliente_web")).intValue();
+
+            limiteIntentos.limpiar(correo);
+
+            // Nuevo id de sesion al entrar (evita fijacion de sesion)
+            solicitud.changeSessionId();
 
             sesion.setAttribute("idClienteWeb", idClienteWeb);
             sesion.setAttribute("correoClienteWeb", correo);
@@ -122,6 +140,8 @@ public class ClienteWebController {
             );
 
         } catch (EmptyResultDataAccessException e) {
+            // Tambien cuenta si el correo no existe, para no revelarlo
+            limiteIntentos.registrarFallo(correo);
             return respuesta(
                     HttpStatus.UNAUTHORIZED,
                     "Correo o contraseña incorrectos."
@@ -134,7 +154,6 @@ public class ClienteWebController {
             );
         }
     }
-
     // CONSULTAR SESIÓN
     @GetMapping("/sesion")
     public ResponseEntity<Map<String, Object>> consultarSesion(
