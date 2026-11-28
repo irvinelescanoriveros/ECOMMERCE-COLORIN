@@ -128,6 +128,27 @@ public int cambiarPassword(int idClienteWeb, String nuevaPassword)
     return clienteWebDAO.actualizarPassword(
             idClienteWeb, generarHash(nuevaPassword));
 }
+
+/**
+ * Cambia la contrasena de una cuenta con sesion iniciada, pidiendo la actual.
+ * Devuelve false si la contrasena actual no es correcta.
+ */
+public boolean cambiarPasswordConActual(String correo,
+        String passwordActual, String passwordNueva)
+        throws GeneralSecurityException {
+
+    Map<String, Object> cuenta = buscarCuentaPorCorreo(correo);
+
+    if (!verificarPassword(passwordActual,
+            (String) cuenta.get("password_hash"))) {
+        return false;
+    }
+
+    int idClienteWeb = ((Number) cuenta.get("id_cliente_web")).intValue();
+
+    return cambiarPassword(idClienteWeb, passwordNueva) > 0;
+}
+
     // PERFIL
 
     public Map<String, Object> obtenerPerfil(int idClienteWeb) {

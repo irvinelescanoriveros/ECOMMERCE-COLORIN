@@ -108,6 +108,7 @@
                         <button class="cliente-nav-item activo" data-cliente-vista="perfil"><i class="fa-regular fa-id-card"></i> Mi perfil</button>
                         <button class="cliente-nav-item" data-cliente-vista="pedidos"><i class="fa-solid fa-box"></i> Mis pedidos</button>
                         <button class="cliente-nav-item" data-cliente-vista="direcciones"><i class="fa-solid fa-location-dot"></i> Direcciones</button>
+                        <button class="cliente-nav-item" data-cliente-vista="seguridad"><i class="fa-solid fa-lock"></i> Seguridad</button>
                         <button class="cliente-nav-item cliente-salir" id="btn-cerrar-sesion"><i class="fa-solid fa-arrow-right-from-bracket"></i> Cerrar sesión</button>
                     </nav>
                 </aside>
@@ -147,6 +148,51 @@
                             <div class="direccion-botones"><button class="cuenta-boton" type="submit">Guardar dirección</button><button class="cuenta-boton cuenta-boton-secundario" id="btn-cancelar-direccion" type="button">Cancelar</button></div>
                         </form>
                     </section>
+
+                    <section class="cliente-vista" data-cliente-panel="seguridad" hidden>
+                        <div class="cliente-vista-titulo">
+                            <div>
+                                <span class="section-kicker">TU CUENTA</span>
+                                <h1>Seguridad</h1>
+                                <p>Cambia la contraseña con la que ingresas a tu cuenta.</p>
+                            </div>
+                        </div>
+
+                        <form id="form-cambiar-password" class="perfil-form">
+                            <label for="seguridad-actual">Contraseña actual</label>
+                            <input id="seguridad-actual" name="passwordActual" type="password"
+                                   autocomplete="current-password"
+                                   placeholder="Tu contraseña actual" required>
+
+                            <div class="cuenta-datos-grid">
+                                <div>
+                                    <label for="seguridad-nueva">Nueva contraseña</label>
+                                    <input id="seguridad-nueva" name="password" type="password"
+                                           autocomplete="new-password" minlength="8"
+                                           placeholder="Mínimo 8 caracteres" required>
+                                </div>
+                                <div>
+                                    <label for="seguridad-confirmar">Confirma la nueva contraseña</label>
+                                    <input id="seguridad-confirmar" name="passwordConfirmar"
+                                           type="password" autocomplete="new-password"
+                                           minlength="8" placeholder="Repite la contraseña" required>
+                                </div>
+                            </div>
+
+                            <label class="cuenta-check">
+                                <input type="checkbox" data-mostrar-password>
+                                <span>Mostrar contraseña</span>
+                            </label>
+
+                            <button class="cuenta-boton perfil-guardar" type="submit">
+                                Cambiar contraseña
+                            </button>
+
+                            <p id="seguridad-mensaje" class="cuenta-mensaje"
+                               role="status" aria-live="polite"></p>
+                        </form>
+                    </section>
+
                     <p class="cuenta-nota cliente-nota">El perfil, las direcciones y los pedidos todavía son de demostración.</p>
                 </div>
             </section>

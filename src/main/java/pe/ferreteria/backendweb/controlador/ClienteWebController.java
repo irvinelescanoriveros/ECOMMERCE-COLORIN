@@ -183,6 +183,64 @@ public class ClienteWebController {
         return respuesta(HttpStatus.OK, "Sesión cerrada.");
     }
 
+    // CAMBIAR CONTRASEÑA (con sesión iniciada, pidiendo la actual)
+    @PutMapping("/password")
+    public ResponseEntity<Map<String, String>> cambiarPassword(
+            @RequestBody CambioPasswordRequest datos,
+            HttpSession sesion) {
+
+        Object id = sesion.getAttribute("idClienteWeb");
+        Object correoSesion = sesion.getAttribute("correoClienteWeb");
+
+        if (!(id instanceof Number) || !(correoSesion instanceof String)) {
+            return respuesta(HttpStatus.UNAUTHORIZED, "Inicia sesión.");
+        }
+
+        if (datos == null || datos.passwordActual() == null
+                || datos.passwordNueva() == null) {
+            return respuesta(HttpStatus.BAD_REQUEST,
+                    "Ingresa tu contraseña actual y la nueva.");
+        }
+
+        if (datos.passwordNueva().length() < 8
+                || datos.passwordNueva().length() > 100) {
+            return respuesta(HttpStatus.BAD_REQUEST,
+                    "La contraseña nueva debe tener entre 8 y 100 caracteres.");
+        }
+
+        if (datos.passwordNueva().equals(datos.passwordActual())) {
+            return respuesta(HttpStatus.BAD_REQUEST,
+                    "La contraseña nueva debe ser distinta de la actual.");
+        }
+
+        String correo = (String) correoSesion;
+
+        // Mismo limite de intentos que el login
+        if (limiteIntentos.estaBloqueado(correo)) {
+            return respuesta(HttpStatus.TOO_MANY_REQUESTS,
+                    "Demasiados intentos fallidos. Intenta de nuevo en 15 minutos.");
+        }
+
+        try {
+            if (!clienteWebService.cambiarPasswordConActual(
+                    correo, datos.passwordActual(), datos.passwordNueva())) {
+                limiteIntentos.registrarFallo(correo);
+                return respuesta(HttpStatus.BAD_REQUEST,
+                        "La contraseña actual no es correcta.");
+            }
+
+            limiteIntentos.limpiar(correo);
+            return respuesta(HttpStatus.OK, "Contraseña actualizada.");
+
+        } catch (EmptyResultDataAccessException e) {
+            return respuesta(HttpStatus.UNAUTHORIZED, "Inicia sesión.");
+
+        } catch (GeneralSecurityException e) {
+            return respuesta(HttpStatus.INTERNAL_SERVER_ERROR,
+                    "No se pudo cambiar la contraseña.");
+        }
+    }
+
     // OBTENER PERFIL
     @GetMapping("/perfil")
     public ResponseEntity<?> obtenerPerfil(HttpSession sesion) {
@@ -439,4 +497,9 @@ public class ClienteWebController {
             String pisoDepartamento,
             String referencia) {
     }
+    
+    public record CambioPasswordRequest(
+            String passwordActual, String passwordNueva) {
+    }
+
 }

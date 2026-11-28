@@ -228,7 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
         casilla.addEventListener("change", () => {
             const tipo = casilla.checked ? "text" : "password";
             casilla.closest("form")
-                .querySelectorAll('input[name="password"], input[name="passwordConfirmar"]')
+                .querySelectorAll('input[name="password"], input[name="passwordConfirmar"], input[name="passwordActual"]')
                 .forEach(campo => { campo.type = tipo; });
         });
     });
@@ -315,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-close='modal-condiciones']").forEach(button => button.addEventListener("click", () => document.getElementById("modal-condiciones")?.classList.remove("active")));
 
     function mostrarVista(nombre) {
-        const vistaValida = ["perfil", "pedidos", "direcciones"].includes(nombre) ? nombre : "perfil";
+        const vistaValida = ["perfil", "pedidos", "direcciones", "seguridad"].includes(nombre) ? nombre : "perfil";
         document.querySelectorAll("[data-cliente-vista]").forEach(button => button.classList.toggle("activo", button.dataset.clienteVista === vistaValida));
         document.querySelectorAll("[data-cliente-panel]").forEach(panel => { panel.hidden = panel.dataset.clientePanel !== vistaValida; });
         history.replaceState(null, "", `#${vistaValida}`);
@@ -328,6 +328,56 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("No se pudo cerrar la sesión del backend:", error);
         }
         mostrarAcceso("ingresar");
+    });
+
+    document.getElementById("form-cambiar-password")?.addEventListener("submit", async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const passwordActual = document.getElementById("seguridad-actual").value;
+        const passwordNueva = document.getElementById("seguridad-nueva").value;
+        const confirmacion = document.getElementById("seguridad-confirmar").value;
+
+        if (passwordNueva.length < 8) {
+            return setMensaje("seguridad-mensaje", "La contraseña nueva debe tener al menos 8 caracteres.", true);
+        }
+
+        if (passwordNueva !== confirmacion) {
+            return setMensaje("seguridad-mensaje", "Las contraseñas nuevas no coinciden.", true);
+        }
+
+        const boton = form.querySelector('button[type="submit"]');
+        boton.disabled = true;
+        setMensaje("seguridad-mensaje", "Cambiando tu contraseña...");
+
+        try {
+            const respuesta = await fetch("/api/clientes-web/password", {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json"
+                },
+                body: JSON.stringify({ passwordActual, passwordNueva })
+            });
+
+            const resultado = await respuesta.json().catch(() => ({}));
+
+            if (!respuesta.ok) {
+                throw new Error(resultado.mensaje || "No pudimos cambiar la contraseña.");
+            }
+
+            form.reset();
+            form.querySelectorAll('input[type="text"]').forEach(campo => {
+                campo.type = "password";
+            });
+
+            setMensaje("seguridad-mensaje", resultado.mensaje);
+
+        } catch (error) {
+            setMensaje("seguridad-mensaje",
+                error.message || "No pudimos conectar con el backend.", true);
+        } finally {
+            boton.disabled = false;
+        }
     });
 
     document.getElementById("btn-buscar-dni")?.addEventListener("click", async () => {
