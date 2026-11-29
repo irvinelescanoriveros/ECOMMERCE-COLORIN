@@ -1,6 +1,6 @@
 
 package pe.ferreteria.backendweb.servicio;
-
+import org.springframework.beans.factory.annotation.Value;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Date;
@@ -37,10 +37,14 @@ public class PedidoWebService {
     );
 
     private final PedidoWebDAO pedidoWebDAO;
+private final int maxPedidosPendientes;
 
-    public PedidoWebService(PedidoWebDAO pedidoWebDAO) {
-        this.pedidoWebDAO = pedidoWebDAO;
-    }
+public PedidoWebService(
+        PedidoWebDAO pedidoWebDAO,
+        @Value("${app.limite.pedidos-pendientes:5}") int maxPedidosPendientes) {
+    this.pedidoWebDAO = pedidoWebDAO;
+    this.maxPedidosPendientes = maxPedidosPendientes;
+}
 
     public List<Map<String, Object>> listarPedidos(int idClienteWeb) {
         List<Map<String, Object>> pedidos =
@@ -68,9 +72,20 @@ public class PedidoWebService {
             PedidoRequest datos, int idClienteWeb) {
 
         if (datos == null || datos.productos() == null
-                || datos.productos().isEmpty()) {
-            return respuesta(HttpStatus.BAD_REQUEST, "El carrito está vacío.");
-        }
+        || datos.productos().isEmpty()) {
+    return respuesta(HttpStatus.BAD_REQUEST, "El carrito está vacío.");
+}
+
+// Limite de pedidos pendientes de pago por cliente
+if (pedidoWebDAO.contarPedidosPendientes(idClienteWeb)
+        >= maxPedidosPendientes) {
+    return respuesta(
+            HttpStatus.TOO_MANY_REQUESTS,
+            "Tienes " + maxPedidosPendientes
+            + " pedidos pendientes de pago. Paga o cancela alguno "
+            + "antes de crear otro."
+    );
+}
 
         String metodoPago = limpiar(datos.metodoPago());
         String metodoEntrega = limpiar(datos.metodoEntrega());

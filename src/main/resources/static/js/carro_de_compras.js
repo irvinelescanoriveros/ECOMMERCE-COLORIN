@@ -105,50 +105,58 @@ document.addEventListener("DOMContentLoaded", () => {
         if (totalItems > 0) cartBadge.classList.add("visible");
         else cartBadge.classList.remove("visible");
     }
-
+function escaparHtml(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[caracter]));
+}
     function renderizarCarrito() {
-        guardarCarrito();
-        carritoCuerpo.innerHTML = "";
+    guardarCarrito();
+    carritoCuerpo.innerHTML = "";
 
-        if (carrito.length === 0) {
-            carritoCuerpo.innerHTML = `<p class="carrito-vacio">Tu carrito está vacío</p>`;
-            totalMonto.textContent = "S/ 0.00";
-            actualizarBadge();
-            return;
-        }
-
-        carrito.forEach((producto, index) => {
-            carritoCuerpo.innerHTML += `
-                <div class="carrito-producto">
-                    <img 
-                        src="${producto.imagen}" 
-                        alt="${producto.nombre}" 
-                        class="carrito-producto-img"
-                    >
-
-                    <div class="carrito-producto-info">
-                        <h4>${producto.nombre}</h4>
-                        <p class="carrito-producto-precio">
-                            ${formatearPrecio(producto.precio)}
-                        </p>
-
-                        <div class="carrito-producto-cantidad">
-                            <button class="btn-restar" data-index="${index}">-</button>
-                            <span>${producto.cantidad}</span>
-                            <button class="btn-sumar" data-index="${index}">+</button>
-                        </div>
-                    </div>
-
-                    <button class="btn-eliminar-producto" data-index="${index}">
-                        <i class="fa-solid fa-trash-can"></i>
-                    </button>
-                </div>
-            `;
-        });
-
-        calcularTotal();
+    if (carrito.length === 0) {
+        carritoCuerpo.innerHTML = `<p class="carrito-vacio">Tu carrito está vacío</p>`;
+        totalMonto.textContent = "S/ 0.00";
         actualizarBadge();
+        return;
     }
+
+    carrito.forEach((producto, index) => {
+        carritoCuerpo.innerHTML += `
+            <div class="carrito-producto">
+                <img 
+                    src="${escaparHtml(producto.imagen)}" 
+                    alt="${escaparHtml(producto.nombre)}" 
+                    class="carrito-producto-img"
+                >
+
+                <div class="carrito-producto-info">
+                    <h4>${escaparHtml(producto.nombre)}</h4>
+                    <p class="carrito-producto-precio">
+                        ${formatearPrecio(producto.precio)}
+                    </p>
+
+                    <div class="carrito-producto-cantidad">
+                        <button class="btn-restar" data-index="${index}">-</button>
+                        <span>${Number(producto.cantidad) || 0}</span>
+                        <button class="btn-sumar" data-index="${index}">+</button>
+                    </div>
+                </div>
+
+                <button class="btn-eliminar-producto" data-index="${index}">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
+            </div>
+        `;
+    });
+
+    calcularTotal();
+    actualizarBadge();
+}
 
     function calcularTotal() {
         const total = carrito.reduce((suma, producto) => {

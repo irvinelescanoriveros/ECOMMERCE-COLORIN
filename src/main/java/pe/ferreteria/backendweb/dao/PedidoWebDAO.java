@@ -120,7 +120,17 @@ public class PedidoWebDAO {
                 tipoComprobante, rucFactura, razonSocial,
                 subtotal, costoEnvio, total);
     }
+public int contarPedidosPendientes(int idClienteWeb) {
+    Integer total = jdbcTemplate.queryForObject("""
+        SELECT COUNT(*)
+        FROM Pedido_Web
+        WHERE id_cliente_web = ?
+          AND estado_pago = 'Pendiente'
+          AND id_venta IS NULL
+        """, Integer.class, idClienteWeb);
 
+    return total == null ? 0 : total;
+}
     public Integer obtenerIdPedido(String numeroPedido) {
         return jdbcTemplate.queryForObject("""
             SELECT id_pedido_web

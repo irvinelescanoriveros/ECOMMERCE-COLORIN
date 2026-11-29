@@ -1,3 +1,4 @@
+
 package pe.ferreteria.backendweb.controlador;
 
 import java.security.GeneralSecurityException;
@@ -9,6 +10,7 @@ import java.util.Map;
 
 import jakarta.servlet.http.HttpSession;
 import jakarta.servlet.http.HttpServletRequest;
+
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
@@ -23,23 +25,30 @@ import org.springframework.web.bind.annotation.RestController;
 
 import pe.ferreteria.backendweb.servicio.ClienteWebService;
 import pe.ferreteria.backendweb.servicio.LimiteIntentosLoginService;
+import pe.ferreteria.backendweb.servicio.LimiteRegistroService;
+
 @RestController
 @RequestMapping("/api/clientes-web")
 public class ClienteWebController {
 
-       private final ClienteWebService clienteWebService;
+    private final ClienteWebService clienteWebService;
     private final LimiteIntentosLoginService limiteIntentos;
+    private final LimiteRegistroService limiteRegistro;
 
-    public ClienteWebController(ClienteWebService clienteWebService,
-            LimiteIntentosLoginService limiteIntentos) {
+    public ClienteWebController(
+            ClienteWebService clienteWebService,
+            LimiteIntentosLoginService limiteIntentos,
+            LimiteRegistroService limiteRegistro) {
         this.clienteWebService = clienteWebService;
         this.limiteIntentos = limiteIntentos;
+        this.limiteRegistro = limiteRegistro;
     }
 
     // REGISTRO
     @PostMapping("/registro")
     public ResponseEntity<Map<String, String>> registrar(
-            @RequestBody RegistroRequest datos) {
+            @RequestBody RegistroRequest datos,
+            HttpServletRequest solicitud) {
 
         if (datos == null || datos.correo() == null || datos.password() == null) {
             return respuesta(
@@ -63,8 +72,20 @@ public class ClienteWebController {
             );
         }
 
+        String ip = solicitud.getRemoteAddr();
+
+        if (limiteRegistro.estaBloqueada(ip)) {
+            return respuesta(
+                    HttpStatus.TOO_MANY_REQUESTS,
+                    "Se crearon demasiadas cuentas desde tu conexion. "
+                    + "Intenta de nuevo en una hora."
+            );
+        }
+
         try {
             clienteWebService.registrar(correo, password);
+
+            limiteRegistro.registrarCreacion(ip);
 
             return respuesta(
                     HttpStatus.CREATED,
@@ -85,7 +106,7 @@ public class ClienteWebController {
         }
     }
 
-        // INICIO DE SESIÓN
+    // INICIO DE SESIÓN
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> iniciarSesion(
             @RequestBody RegistroRequest datos,
@@ -154,6 +175,7 @@ public class ClienteWebController {
             );
         }
     }
+
     // CONSULTAR SESIÓN
     @GetMapping("/sesion")
     public ResponseEntity<Map<String, Object>> consultarSesion(
@@ -366,7 +388,7 @@ public class ClienteWebController {
         } catch (EmptyResultDataAccessException e) {
             return respuesta(
                     HttpStatus.NOT_FOUND,
-                    "No encontramos ese DNI."
+                    "No encontramos ese cliente."
             );
         }
     }
@@ -497,9 +519,8 @@ public class ClienteWebController {
             String pisoDepartamento,
             String referencia) {
     }
-    
+
     public record CambioPasswordRequest(
             String passwordActual, String passwordNueva) {
     }
-
 }
