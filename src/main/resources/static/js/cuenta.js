@@ -507,8 +507,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 botonRechazar.className = "cuenta-boton pedido-rechazar-demo";
                 botonRechazar.textContent = "Simular pago rechazado";
                 botonAprobar.addEventListener("click", async () => {
-                    const confirma = window.confirm("Simular la aprobación del pago? Se registrará la venta y se descontará el stock del inventario.");
-                    if (!confirma) return;
                     botonAprobar.disabled = true;
                     botonRechazar.disabled = true;
                     setMensaje("pedidos-mensaje", "Confirmando pago y registrando la venta…");
@@ -528,8 +526,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 });
                 botonRechazar.addEventListener("click", async () => {
-                    const confirma = window.confirm("Simular que el banco rechazó el pago? El pedido quedará cancelado y no se creará una venta ni se descontará stock.");
-                    if (!confirma) return;
                     botonAprobar.disabled = true;
                     botonRechazar.disabled = true;
                     setMensaje("pedidos-mensaje", "Registrando el rechazo simulado…");
@@ -560,8 +556,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 botonAvance.addEventListener("click", async () => {
                     const accion = esDespacho ? "despacho" : "entrega";
                     const siguiente = esDespacho ? "Enviado" : "Entregado";
-                    const confirma = window.confirm(`Simular ${accion} del pedido? Su estado cambiará a ${siguiente}.`);
-                    if (!confirma) return;
+                    
                     botonAvance.disabled = true;
                     setMensaje("pedidos-mensaje", `Actualizando el pedido a ${siguiente}…`);
                     try {
