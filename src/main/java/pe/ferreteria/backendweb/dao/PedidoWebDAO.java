@@ -18,19 +18,22 @@ public class PedidoWebDAO {
     }
 
     public List<Map<String, Object>> listarPedidos(int idClienteWeb) {
-        return jdbcTemplate.queryForList("""
-            SELECT id_pedido_web AS id,
-                   numero_pedido AS numero,
-                   DATE_FORMAT(fecha_pedido, '%Y-%m-%dT%H:%i:%s') AS fecha,
-                   estado_pedido AS estado,
-                   estado_pago AS estadoPago,
-                   metodo_pago AS metodoPago,
-                   total
-            FROM Pedido_Web
-            WHERE id_cliente_web = ?
-            ORDER BY fecha_pedido DESC, id_pedido_web DESC
-            """, idClienteWeb);
-    }
+    return jdbcTemplate.queryForList("""
+        SELECT p.id_pedido_web AS id,
+               p.numero_pedido AS numero,
+               DATE_FORMAT(p.fecha_pedido, '%Y-%m-%dT%H:%i:%s') AS fecha,
+               p.estado_pedido AS estado,
+               p.estado_pago AS estadoPago,
+               p.metodo_pago AS metodoPago,
+               p.total,
+               p.tipo_comprobante AS tipoComprobante,
+               v.nro_comprobante AS nroComprobante
+        FROM Pedido_Web p
+        LEFT JOIN Venta v ON v.id_venta = p.id_venta
+        WHERE p.id_cliente_web = ?
+        ORDER BY p.fecha_pedido DESC, p.id_pedido_web DESC
+        """, idClienteWeb);
+}
 
     public List<Map<String, Object>> listarProductosPedido(int idPedido) {
         return jdbcTemplate.queryForList("""

@@ -584,6 +584,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 notaDemo.textContent = "Control simulado para la demostración.";
                 tarjeta.append(botonAvance, notaDemo);
             }
+                        if (pedido.id && pedido.nroComprobante) {
+                const comprobante = document.createElement("div");
+                comprobante.className = "pedido-comprobante";
+                const nombreTipo = pedido.tipoComprobante === "Factura" ? "factura" : "boleta";
+                const base = `/api/pedidos-web/${encodeURIComponent(pedido.id)}/comprobante`;
+                const ver = document.createElement("a");
+                ver.className = "cuenta-boton";
+                ver.href = base;
+                ver.target = "_blank";
+                ver.rel = "noopener";
+                ver.textContent = `Ver ${nombreTipo}`;
+                const descargar = document.createElement("a");
+                descargar.className = "cuenta-boton cuenta-boton-secundario";
+                descargar.href = `${base}?descargar=true`;
+                descargar.textContent = `Descargar ${nombreTipo}`;
+                const numeroComprobante = document.createElement("small");
+                numeroComprobante.textContent = pedido.nroComprobante;
+                comprobante.append(ver, descargar, numeroComprobante);
+                tarjeta.append(comprobante);
+            }
             pedidosLista.append(tarjeta);
         });
         pedidosVacios.hidden = filtrados.length > 0;

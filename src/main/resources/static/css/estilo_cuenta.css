@@ -168,3 +168,20 @@
     .cliente-contenido { padding: 19px 14px; }
     .pedido-rechazar-demo { margin-left: 0; }
 }
+.pedido-comprobante {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.pedido-comprobante a.cuenta-boton {
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+.pedido-comprobante small {
+    color: #64748b;
+}
