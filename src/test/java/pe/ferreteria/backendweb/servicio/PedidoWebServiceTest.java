@@ -68,4 +68,36 @@ class PedidoWebServiceTest {
         assertEquals(HttpStatus.BAD_REQUEST,
                 servicio.registrarPedido(vacio, 1).getStatusCode());
     }
+    
+private static PedidoRequest pedidoConDireccion(String direccion) {
+    return new PedidoRequest(
+            List.of(new ItemPedido(1, 1)),
+            "interbank", "Domicilio", "Lima", "Lima", "Miraflores",
+            direccion, null, null, null, null, "Boleta", null, null);
+}
+
+@Test
+void direccionDemasiadoLargaSeRechaza() {
+    PedidoWebService servicio = new PedidoWebService(new DaoFalso(0), 5);
+
+    ResponseEntity<?> respuesta = servicio.registrarPedido(
+            pedidoConDireccion("a".repeat(181)), 1);
+
+    assertEquals(HttpStatus.BAD_REQUEST, respuesta.getStatusCode());
+}
+
+@Test
+void referenciaDemasiadoLargaSeRechaza() {
+    PedidoWebService servicio = new PedidoWebService(new DaoFalso(0), 5);
+
+    PedidoRequest pedido = new PedidoRequest(
+            List.of(new ItemPedido(1, 1)),
+            "interbank", "Domicilio", "Lima", "Lima", "Miraflores",
+            "Av. Test 123", null, "r".repeat(256), null, null,
+            "Boleta", null, null);
+
+    assertEquals(HttpStatus.BAD_REQUEST,
+            servicio.registrarPedido(pedido, 1).getStatusCode());
+}
+
 }

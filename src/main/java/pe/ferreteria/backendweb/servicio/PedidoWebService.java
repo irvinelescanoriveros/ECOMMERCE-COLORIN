@@ -143,7 +143,21 @@ if (pedidoWebDAO.contarPedidosPendientes(idClienteWeb)
             );
         }
 
-        Date fechaEntrega = null;
+        if (ValidacionCampos.excede(datos.departamento(), 80)
+        || ValidacionCampos.excede(datos.provincia(), 80)
+        || ValidacionCampos.excede(datos.distrito(), 80)
+        || ValidacionCampos.excede(datos.direccion(), 180)
+        || ValidacionCampos.excede(datos.pisoDepartamento(), 80)
+        || ValidacionCampos.excede(datos.referencia(), 255)
+        || ValidacionCampos.excede(datos.puntoRecojo(), 150)
+        || ValidacionCampos.excede(razonSocial, 150)) {
+    return respuesta(
+            HttpStatus.BAD_REQUEST,
+            "Alguno de los datos de entrega es demasiado largo."
+    );
+}
+
+Date fechaEntrega = null;
 
         if (!vacio(datos.fechaEntrega())) {
             try {

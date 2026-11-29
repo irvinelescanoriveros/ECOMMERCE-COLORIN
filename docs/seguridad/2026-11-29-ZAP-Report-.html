@@ -1,0 +1,4593 @@
+<!DOCTYPE html>
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>ZAP por Informe de Escaneo Checkmarx</title>
+<style type="text/css">
+body {
+	font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	color: #000;
+	font-size: 13px;
+}
+
+h1 {
+	text-align: center;
+	font-weight: bold;
+	font-size: 32px
+}
+
+h3 {
+	font-size: 16px;
+}
+
+table {
+	border: none;
+	font-size: 13px;
+}
+
+td, th {
+	padding: 3px 4px;
+	word-break: break-word;
+}
+
+th {
+	font-weight: bold;
+	background-color: #666666;
+}
+
+td {
+	background-color: #e8e8e8;
+}
+
+.spacer {
+	margin: 10px;
+}
+
+.spacer-lg {
+	margin: 40px;
+}
+
+.indent1 {
+	padding: 4px 20px;
+}
+
+.indent2 {
+	padding: 4px 40px;
+}
+
+.risk-3 {
+	background-color: red;
+	color: #FFF;
+}
+
+.risk-2 {
+	background-color: orange;
+	color: #FFF;
+}
+
+.risk-1 {
+	background-color: yellow;
+	color: #000;
+}
+
+.risk-0 {
+	background-color: blue;
+	color: #FFF;
+}
+
+.risk--1 {
+	background-color: green;
+	color: #FFF;
+}
+
+.summary {
+	width: 45%;
+}
+
+.summary th {
+	color: #FFF;
+}
+
+.summary100 {
+	width: 100%;
+}
+
+.summary80 {
+	width: 80%;
+}
+
+.tdconstrainer {
+	width: 9.1%;
+	padding: 0
+}
+
+.alerts {
+	width: 75%;
+}
+
+.alerts th {
+	color: #FFF;
+}
+
+.results {
+	width: 100%;
+}
+
+.results th {
+	text-align: left;
+}
+
+.left-header {
+	display: inline-block;
+}
+
+.pass {
+	background: green;
+	color: white
+}
+
+.pass::before {
+	content: '\2714';
+	color: white
+}
+
+.fail {
+	background: red;
+	color: white
+}
+
+.fail::before {
+	content: '\2716';
+	color: white
+}
+
+.alert-3b::before {
+	content: '\2691';
+	color: red
+}
+
+.alert-2b::before {
+	content: '\2691 ';
+	color: orange
+}
+
+.alert-1b::before {
+	content: '\2691';
+	color: yellow
+}
+
+.alert-0b::before {
+	content: '\2691';
+	color: blue
+}
+
+.alert-3a::after {
+	content: '\2691';
+	color: red
+}
+
+.alert-2a::after {
+	content: '\2691 ';
+	color: orange
+}
+
+.alert-1a::after {
+	content: '\2691';
+	color: yellow
+}
+
+.alert-0a::after {
+	content: '\2691';
+	color: blue
+}
+
+.lm2 {
+	margin-left: 2em;
+}
+
+.smallnote {
+	font-size: 0.75em
+}
+
+.alwayswhite {
+	color: white
+}
+
+.script-diagnostic-screenshot {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+</style>
+</head>
+<body>
+	<h1>
+		<!-- The ZAP by Checkmark Logo -->
+		<img
+			src="data:image/png;base64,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"
+			alt="" />
+		ZAP por Informe de Escaneo Checkmarx
+	</h1>
+	<p />
+	
+
+	<h2>
+		
+		
+		Sitios: https://fonts.gstatic.com https://images.unsplash.com https://cdnjs.cloudflare.com https://fonts.googleapis.com http://localhost:8080
+	</h2>
+
+	<h3>
+		Generado a dom, 29 nov 2026 14:46:59
+	</h3>
+
+	<h3>
+		ZAP Versión: 2.17.0
+	</h3>
+
+	<h4>
+		ZAP by <a href="https://checkmarx.com/">Checkmarx</a>
+	</h4>
+
+	
+		<h3 class="left-header">Sumario de Alertas</h3>
+		<table class="summary">
+			<tr>
+				<th width="45%"
+					height="24">Nivel de riesgo</th>
+				<th width="55%"
+					align="center">Número de Alertas</th>
+			</tr>
+			<tr>
+				<td class="risk-3">
+					<div>Alto</div>
+				</td>
+				<td align="center">
+					<div>1</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-2">
+					<div>Medio</div>
+				</td>
+				<td align="center">
+					<div>6</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-1">
+					<div>Bajo</div>
+				</td>
+				<td align="center">
+					<div>3</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="risk-0">
+					<div>Informativo</div>
+				</td>
+				<td align="center">
+					<div>5</div>
+				</td>
+			</tr>
+			
+		</table>
+		<div class="spacer-lg"></div>
+	
+	
+	
+		<h3 class="left-header">Insights</h3>
+		
+		<table class="summary100">
+			<tr>
+				<th height="24">Level</th>
+				<th>Razón</th>
+				<th>Site</th>
+				<th>Descripción</th>
+				<th>Statistic</th>
+			</tr>
+			
+				<tr>
+				<td class="risk-2">
+					<div>Medio</div>
+				</td>
+				<td>
+					<div>Exceeded High</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 4xx</div>
+				</td>
+				<td align="center">
+					<div>57 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-1">
+					<div>Bajo</div>
+				</td>
+				<td>
+					<div>Advertencia</div>
+				</td>
+				<td>
+					<div></div>
+				</td>
+				<td>
+					<div>ZAP errors logged - see the zap.log file for details</div>
+				</td>
+				<td align="center">
+					<div>1   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-1">
+					<div>Bajo</div>
+				</td>
+				<td>
+					<div>Advertencia</div>
+				</td>
+				<td>
+					<div></div>
+				</td>
+				<td>
+					<div>ZAP warnings logged - see the zap.log file for details</div>
+				</td>
+				<td align="center">
+					<div>13   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div></div>
+				</td>
+				<td>
+					<div>Percentage of network failures</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>40 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 3xx</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 5xx</div>
+				</td>
+				<td align="center">
+					<div>2 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/json</div>
+				</td>
+				<td align="center">
+					<div>18 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/pdf</div>
+				</td>
+				<td align="center">
+					<div>3 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/vnd.spring-boot.actuator.v3+json</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type image/jpeg</div>
+				</td>
+				<td align="center">
+					<div>32 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type image/png</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/css</div>
+				</td>
+				<td align="center">
+					<div>24 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/html</div>
+				</td>
+				<td align="center">
+					<div>9 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/javascript</div>
+				</td>
+				<td align="center">
+					<div>10 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>93 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method POST</div>
+				</td>
+				<td align="center">
+					<div>4 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method PUT</div>
+				</td>
+				<td align="center">
+					<div>2 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>87   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>http://localhost:8080</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>1 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://cdnjs.cloudflare.com</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://cdnjs.cloudflare.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type application/octet-stream</div>
+				</td>
+				<td align="center">
+					<div>75 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://cdnjs.cloudflare.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/css</div>
+				</td>
+				<td align="center">
+					<div>25 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://cdnjs.cloudflare.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://cdnjs.cloudflare.com</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>4   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://cdnjs.cloudflare.com</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>90 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.googleapis.com</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.googleapis.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type text/css</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.googleapis.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.googleapis.com</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>1   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.googleapis.com</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>81 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.gstatic.com</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.gstatic.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type font/woff2</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.gstatic.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.gstatic.com</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>3   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://fonts.gstatic.com</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>45 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://images.unsplash.com</div>
+				</td>
+				<td>
+					<div>Percentage of responses with status code 2xx</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://images.unsplash.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with content type image/avif</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://images.unsplash.com</div>
+				</td>
+				<td>
+					<div>Percentage of endpoints with method GET</div>
+				</td>
+				<td align="center">
+					<div>100 %</div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://images.unsplash.com</div>
+				</td>
+				<td>
+					<div>Count of total endpoints</div>
+				</td>
+				<td align="center">
+					<div>2   </div>
+				</td>
+				</tr>
+			
+				<tr>
+				<td class="risk-0">
+					<div>Información</div>
+				</td>
+				<td>
+					<div>Informativo</div>
+				</td>
+				<td>
+					<div>https://images.unsplash.com</div>
+				</td>
+				<td>
+					<div>Percentage of slow responses</div>
+				</td>
+				<td align="center">
+					<div>30 %</div>
+				</td>
+				</tr>
+			
+		</table>
+		<div class="spacer-lg"></div>
+	
+
+	
+
+	
+		
+			<h3>Summary of Sequences</h3>
+			<p class="smallnote">For each step: result (Pass/Fail) - risk (of highest alert(s) for the step, if any).</p>
+
+			
+				</table>
+			
+		
+	</th:block>
+
+	
+		<h3>Alertas</h3>
+		<table class="alerts">
+			<tr>
+				<th width="60%" height="24">Nombre</th>
+				<th width="20%"
+					align="center">Nivel de riesgo</th>
+				<th width="20%"
+					align="center">Número de Instancias</th>
+			</tr>
+			<tr>
+				<td><a href="#6">Ruta Transversal</a></td>
+				<td align="center" class="risk-3">Alto</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10202">Ausencia de Tokens Anti-CSRF</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#30001">Buffer Overflow</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">4</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10098">Configuración Incorrecta Cross-Domain</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">8</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#90003">Falta atributo de integridad de recursos secundarios</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+			<tr>
+				<td><a href="#30002">Format String Error (Error de formato de cadena)</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">4</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#40042">Fuga de información de Spring Actuator</a></td>
+				<td align="center" class="risk-2">Medio</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10096">Divulgación de Marcas de Tiempo - Unix</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">1</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#120001">Divulgación de información - Información en el navegador sessionStorage</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10035">Strict-Transport-Security Header No Establecido</a></td>
+				<td align="center" class="risk-1">Bajo</td>
+				
+				
+				<td align="center">3</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#120000">Divulgación de información - Información en el navegador localStorage</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				
+				<td align="center">9</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#120000">Divulgación de información - Información en el navegador sessionStorage</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				
+				<td align="center">5</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10050">Recuperado de la Caché</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+			<tr>
+				<td><a href="#10112">Respuesta de Gestión de Sesión Identificada</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				
+				<td align="center">2</td>
+				
+			</tr>
+			<tr>
+				<td><a href="#10104">User Agent Fuzzer</a></td>
+				<td align="center" class="risk-0">Informativo</td>
+				
+				<td align="center">Systemic</td>
+				
+				
+			</tr>
+		</table>
+		<div class="spacer-lg"></div>
+	
+
+	
+		<h3>Detalles de la Alerta</h3>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-3"><a
+						id="6"></a>
+						<div>Alto</div></th>
+					<th class="risk-3">Ruta Transversal</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>La técnica de ataque Path Traversal permite a un atacante acceder a los archivos, directorios y comandos que potencialmente residen fuera del directorio raíz de documentos web. Un atacante puede controlar una URL de tal forma que el sitio web ejecutará o mostrará la información de los archivos que son arbitrarios en cualquier parte del servidor web. Cualquier dispositivo que se exponga a una interfaz que se basa en HTTP es potencialmente vulnerable a un Path Traversal.</div>
+							<br />
+						
+							<div>La mayoria de los sitios web prohíben el acceso de los usuarios a algún sitio específico del sistema de los archivos, normalmente denominado directorio &quot;raíz del documento web&quot; o &quot;raíz CGI&quot;. Estos directorios poseen los archivos que estan destinados al acceso del usuario y el ejecutable que es necesario para poder controlar la funcionalidad correcta de la aplicación web. Para poder ingresar a los archivos o activar los comandos en cualquier zona del sistema de los archivos, los ataquesde trayectoria de rutas van a utilizar la capacidad de las secuencias de todos los caracteres especiales.</div>
+							<br />
+						
+							<div>El ataque Path Traversal más elemental utiliza la secuencia de los caracteres especiales &quot;../&quot; para poder modificar la ubicación del recurso que es requerido en la URL. Aunque la gran mayoría de los servidores web que son populares van a evitar que esta técnica se escape de la raíz del documento web, las codificaciones que son alternativas de la secuencia &quot;../&quot; pueden impedir los filtros de seguridad. Estas variaciones del método incluyen la codificación Unicode válida y no válida (&quot;..%u2216&quot; o &quot;..%c0%af&quot;) del carácter de la barra oblicua, los caracteres de la barra invertida (&quot;..\&quot;) en los servidores basados en Windows, los caracteres codificados de la URL &quot;%2e%2e%2f&quot;), y la codificación doble de la URL  (&quot;..%255c&quot;) del carácter de la barra invertida.</div>
+							<br />
+						
+							<div>Inclusive si el servidor web impide de forma correcta los intentos de trayectoria en la ruta de la URL, una aplicación web en sí misma puede ser muy vulnerable provocado por el manejo de forma incorrecta de la entrada que fue proporcionada por el usuario. Este es un problema muy común de las aplicaciones web que utilizan los mecanismos de plantilla o cargan algún texto estático de los archivos. En las variaciones de los ataques, el valor del parámetro de la URL original se modifica por el nombrede uno de los archivos de órdenes dinámicos de la aplicación web. Provocando que, los resultados puedan mostrar el código fuente porque el archivo se interpreta como un texto en vez de como un archivo de órdenes ejecutable. Estas técnicas suelen emplear caracteres especiales adicionales, como el punto (&quot;.&quot;) para revelar el listado del directorio de trabajo actual, o los caracteres NULL &quot;%00&quot; para saltarse las comprobaciones rudimentarias de la extensión de los archivos.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">genero</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">perfil</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">telefono</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">perfil</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Asuma que toda la entrada es maliciosa. Utilizar una estrategia de validación de entradas de tipo &quot;aceptar lo bueno conocido&quot;, es decir, utilizar una lista de entradas aceptables que se ajusten estrictamente a las especificaciones. Rechace cualquier entrada que no se adapte de forma estricta a las especificaciones, o cambielas por algo que sí lo haga. No confíe exclusivamente en la búsqueda de entradas maliciosas o malformadas (es decir, no confíe en una lista de denegación). Sin embargo, las listas de denegación pueden ser útiles para detectar posibles ataques o para determinar qué entradas están tan malformadas que deben ser rechazadas directamente.</div>
+							<br />
+						
+							<div>Al realizar la validación de entrada, usted debe considerar todas las propiedades potencialmente destacadas, incluida la longitud, el tipo de entrada, el rango completo de valores aceptables, las entradas faltantes o adicionales, la sintaxis, el sentido entre los campos que se encuentran relacionados y la conformidad con todas las reglas comerciales. Como ejemplo de lógica de regla de negocio, &quot;barco&quot; puede ser sintácticamente válido porque sólo contiene caracteres alfanuméricos, pero no es válido si se esperan colores como &quot;rojo&quot; o &quot;azul&quot;.</div>
+							<br />
+						
+							<div>Para los nombres de archivo, utilice listas de permisos estrictas que limiten el conjunto de caracteres a utilizar. Si es posible, solo permita un solo carácter &quot;.&quot; en el nombre del archivo para poder prevenir las vulnerabilidades y rechazar los separadores de directorios como por ejemplo &quot;/&quot;. Utilice una lista de extensiones de archivo permitidas.</div>
+							<br />
+						
+							<div>Advertencia: si usted intenta limpiar sus datos, tiene que hacerlo para que el resultado final no esté en la forma en el que estos puedan ser un peligro. Un mecanismo para desinfectar puede provcar la eliminación de caracteres como por ejemplo &quot;.&quot; y &quot;;&quot; que pueden ser necesitados para varias explociones. Un atacante puede intentar burlar al mecanismo de desinfección para que este &quot;limpie&quot; los datos de una forma que puede ser muy peligrosa. Supongamos que el atacante logra inyectar un &quot;.&quot; dentro de un nombre de un archivo (por ejemplo, &quot;archivo sensi.tive&quot;) y el mecanismo que se encarga de desinfectar elimina el carácter que da como resultado que el nombre del archivo válido sea, &quot;archivo sensible&quot;. Si ahora suponemos que los datos de entrada son seguros, entonces el archivo tiene la posibilidad de verse comprometido. </div>
+							<br />
+						
+							<div>Las entradas se deben decodificar y canonicalizar a la representación que se encuentra actualmente de manera interna de la aplicación antes de validarlas. Asegúrese de que su aplicación no pueda descodificar la misma entrada dos veces. Estos errores podrían utilizarse para eludir los esquemas de listas de permitidos introduciendo entradas peligrosas después de haberlas comprobado.</div>
+							<br />
+						
+							<div>Utilice alguna función de canonicalización de una ruta que fue incorporada (como realpath() en C) la cual origina la versión canónica de la ruta de acceso, que produce la eliminación de forma efectiva de las secuencias &quot;..&quot; y los enlaces que son simbólicos.</div>
+							<br />
+						
+							<div>Ejecute su codigo utilizando los privilegios más bajos que se necesitan para poder realizar todas las tareas que son necesarias. Si es posible, cree unas cuentas que se encuentren aisladas con provilegios limitados que solo se utilizan para una sola tarea. De esta forma, un ataque que sea exitoso no le proporcionará al atacante el acceso de forma inmediata al resto del software o su dominio. Por ejemplo, las aplicaciones de las bases de datos muy pocas veces requieren ejecutarse como el administrador de la base de datos, en especial en las operaciones que son cotidianas.</div>
+							<br />
+						
+							<div>Cuando el grupo de los objetos que son aceptados, como nombre de los archivos o URL, es limitado o conocido, tiene que crear una asignación de un grupo de valores de entradas que son fijos (como ID numéricos) a los nombres de los archivos o URL que son reales, y además tiene que rechazar todas las otras entradas.</div>
+							<br />
+						
+							<div>Ejecute su código en un dominio de &quot;cárcel&quot; o un dominio que sea similar el cual imponga los límites estrictos entre el proceso y el sistema operativo. Esto puede ser que restrinja de forma efectiva a qué archivos se pueden ingresar en un directorio particular o qué comandos puede utilizar su software.</div>
+							<br />
+						
+							<div>Los ejemplos de niveles de sistema operativo incluyen el Unix chroot jail, AppArmor, and SELinux. Normalmente, el código proporcionado puede otorgar cierta protección. Por ejemplo, java.io.FilePermission en Java SecurityManager le permite especificar las restricciones en las operaciones de archivos.</div>
+							<br />
+						
+							<div>Esto puede que no sea la solución viable, y solo limita el impacto al sistema operativo; el resto de tu aplicación puede estar expuesta.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://owasp.org/www-community/attacks/Path_Traversal">https://owasp.org/www-community/attacks/Path_Traversal</a>
+							<br />
+						
+							<a href="https://cwe.mitre.org/data/definitions/22.html">https://cwe.mitre.org/data/definitions/22.html</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/22.html">22</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">33</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/6/">6</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10202"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">Ausencia de Tokens Anti-CSRF</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>No se encontraron tokens Anti-CSRF en formulario de envío HTML.</div>
+							<br />
+						
+							<div>Una solicutud falsa entre sitios en un ataque que compromete y obliga a una víctima a enviar su solicitud HTTP a un destino objetivo sin su conocimiento o intención para poder realizar una acción como víctima. La causa oculta es la funcionalidad de la aplicación utilizando acciones de URL/formulario que pueden ser adivinados de forma repetible. La naturaleza del ataque es que CSRG explota la confianza que un sitio web proporciona a un usuario. Por el contrario, las cadenas de comandos de los sitios cruzados (XSS) explotan la confianza que un usuario proporciona en un sitio web. Al igual que XSS, los ataques CSRG no son de forma necesaria de sitios cruzados, pero hay la posibilidad de que si pueden serlo. La falsificación de las solicitudes ente los sitios también se conoce como CSRF, XSRG, ataques con un solo clic, montaje de sesión, diputado confundido y navegación en alta mar.</div>
+							<br />
+						
+							<div>Los ataques de CSRG son muy efectivos en varias situaciones, que incluyen:</div>
+							<br />
+						
+							<div>*La victima tiene una sesión activa en el sitio de destino.</div>
+							<br />
+						
+							<div>    *La víctima se autoriza por medio de la autenticación HTTP en el sitio de destino.</div>
+							<br />
+						
+							<div>    *La víctima se encuentra en la misma red local que el sitio de destino.</div>
+							<br />
+						
+							<div>CSRF se ha utilizado especialmente para poder realizar una acción contra un sitio objetivo utilizando los privilegios de la víctima, pero se han revelado técnicas recientes para difundir información al obtener el acceso a la respuesta. El riesgo de divulgación de información aumenta de forma drástica cuando el sitio de destino se encuentra vulnerable a XSS, porque XSS se puede utilizar como una plataforma para CSRF, lo que le permite al atacante que opere desde adentro de los líites de la misma política de origen.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/contacto.html">http://localhost:8080/contacto.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/contacto.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;form class=&quot;contacto_form&quot; action=&quot;#&quot; method=&quot;POST&quot;&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>No se ha encontrado ningún token Anti-CSRF [anticsrf, CSRFToken, __RequestVerificationToken, csrfmiddlewaretoken, authenticity_token, OWASP_CSRFTOKEN, anoncsrf, csrf_token, _csrf, _csrfSecret, __csrf_magic, CSRF, _token, _csrf_token, _csrfToken] conocido en el siguiente formulario HTML: [Form 1: &quot;correo&quot; &quot;nombre&quot; ].</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Fase: Arquitectura y Diseño</div>
+							<br />
+						
+							<div>Utilizar una biblioteca o framework verificado y confiable que evite esta vulnerabilidad o proporcione elementos que faciliten evitarla.</div>
+							<br />
+						
+							<div>Por ejemplo, utilice el paquete anti-CSRG como el CSRGuard de OWASP.</div>
+							<br />
+						
+							<div>Fase: Implementación</div>
+							<br />
+						
+							<div>Asegúrese de que su aplicación esté libre de fallas de secuencias de comandos entre sitios, ya que la mayoría de las defensas de CSRF pueden detenerse por alto por medio del uso de secuencias de comandos manejadas por el atacante.</div>
+							<br />
+						
+							<div>Fase: Arquitectura y Diseño</div>
+							<br />
+						
+							<div>Origina un nonce único para cada uno de los formularios, coloque el nonce en el formularo y confirme la independencia al obtener el formulario. Asegúrese de que el nonce no sea predecible (CWE-330).</div>
+							<br />
+						
+							<div>Usted tiene que tener en cuenta que esto puede pasar desapercibido utilizando XSS.</div>
+							<br />
+						
+							<div>Identificar las operaciones que sean especialmente peligrosas. Cuando el usuario desarrolla una operación peligrosa, envíe una solicitud de confirmación de forma separada para poder garantizar que el usuario tenga la intención de desarrollar esa operación.</div>
+							<br />
+						
+							<div>Usted tiene que tener en cuenta que esto puede pasar desapercibido utilizando XSS.</div>
+							<br />
+						
+							<div>Utilice el control de gestión de la sesión de ESAPI.</div>
+							<br />
+						
+							<div>Este control introduce un elemento para CSRF.</div>
+							<br />
+						
+							<div>No utilice el método GET para ninguna de las solicitudes que puedan desencadenar un cambio de estado.</div>
+							<br />
+						
+							<div>Fase: Implementación</div>
+							<br />
+						
+							<div>Revise que la solicitud se creó en la página esperada. Esto podría quebrar la funcionalidad auténtica, ya que los usuarios o los representantes puede ser que hayan desactivado el envío de Referer por motivos de privacidad.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html</a>
+							<br />
+						
+							<a href="https://cwe.mitre.org/data/definitions/352.html">https://cwe.mitre.org/data/definitions/352.html</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/352.html">352</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">9</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10202/">10202</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="30001"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">Buffer Overflow</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Los errores de buffer overflow ocurren cuando se sobrescriben áreas de memoria del proceso web en segundo plano que no deberían ser modificadas, ya sea de forma intencional o accidental. Alterar los valores del IP (Instruction Pointer), BP (Base Pointer) y otros registros puede generar excepciones, segmentation faults y otros fallos en el proceso. Esto generalmente provoca que la aplicación finalice de manera inesperada.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">apellidos</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">fkcpYvLDrxHvbBqiByqFvbsoJOQebltdJefCDrasBrXTOnUvVVQUhDiIwCMvaTtPMBfbmrSgtvrxHWbCSauxfQdnmyAuAuQaDLhARnSsyPTSrZCTaCbdLAeyURYubKEYipJtqghPQnnmFRDjDcGmjEdkvdALOPGuCQcTXggvZELyXuOPnPMVkqBtmStXLkjWpBDOAeTyaqIYWmjjWPmfkpKxCYXCqSviJPpqWuAAtuvZvrNKXujLYJgiZNcyCVirnKbLtNMVXZATBpUfvayUpCxgHNaxEDIlkNDmEbXsjcqCgCnTIypJOTxEhojVnaqfIkpchDMPSyNdBOZhjEsDTOSMffiYuceJCQFhGLlqbVLRwQMWnlUogVSyAOSZAmbEkroBBSyIFWOxKllUgZLLsZxFtcEVPGlYrfCskeilUISYSdORhweXUiDDZUfXxyBmoKyDQnpevoPxMQnSOcQveevmFxcWdeLDmFwssWHJpMxyAksCKXEwNeEYjLJIgVgoQSkXPXKejFpDhERJebJNIUZRrEPRLoCIrfCOZsbVdQPafwvmUvTdtoIfNMDitZeiFObAsoBHKsayRCRdCrSmxClNRTVkOnFUyTykMfidBgknCIMsCBkwJOkDKmxMHivDQhNLdotBqqcGmcefVNwScuRlUIxDQgInfIuKpMFFtvnxSVsgGRWjQdAjjFgrEjdOkIemkFoYsIOHMLGvIehsMOAJxbIjeIHwkiAXxVFEkmljvMJhfFBKuTQYwFmYrEyEsZRJgrxBocGXKqNFXwdUZltxQofTufbXaXeiBVxFaMYdspKpddOVLCjFYmkQvfsGmStkNrQoVjnErhxCimrPGgpOgFBEabARwsHadktWuwPeOwOfSufwqfdFBDREcpoZSfMjtVSRWygcUygoYdxEBnlJcBDCueobNbxOwFAFZpeyMYVOAZYYXeLbqvtvLITnKAKPhewYvvmSApRfmrhlTEoqDjBwCbAruqKYWhIBDOhEIsxSAWfyBoivKoCefwnRXTMcoaYLEHEvwxKPJFPHHdIPGerlNJFbJnykHScPjrybHwpxUVdWmHeusPmYLlwPuYfiHOeRruvQeliFuRiagTSIZySIrPVFkBTWCHsTSvJlHbHGUADEBpCjTOfuWgTngIyBBwVonoSctEZZsYJigaFLerOCWyVgQIRFMJwInagvOvEIDAULuyQQXlinpViepHlStHSnrouWnCdUTjDftJpOVBwkHMPeDgDrLolNylJreEemdqCilhIpZwtoelHSvuIUAOxQYqEmoJIYOxodSwOdtHdRGWSkoHRHgAJQrDiaDEtHjHRdmRKeGwRPmwJEughSsObqjiYorDdAOfSgFBIquRHeNBsAaJLWdFIwSOoMXcxaEcCauUTDyietdWuTFnBXuoTBAtOVnrqqdMlpTFGLaexsJpWkfopuwyXwFatFVaEHMaWnGGnUdHMeLpOHwkMsSlSjhmsNZWnxHdifJJCthRLCnUJUylDvPsSkioabitTAlNWaHlTleSJWCXgZFMOXVucrZSDGaouHCAXTBwlKiqWdXeTdQyJrKBfHlEtwrObcyqwawZEZeLNukFtxbHvKTFPHPCCvpKrnaBiypsfZwKntcntTsJXRrfKPLlWHaqlKBNMObkfbTScQQakEvIvlIQbjRQRYqyPpUHRleUCRgDSAqnKXcfLvAHLfKHaPgqSOARxMeiuBqNZhWBQUGGUvrrAZSxnUXNcFEJgDDvtPomcRcQFAKPAUWOFncEypwvejSfYGCWpIOtLFxgotbhMfVggenBFMrVMOCUPCaoMSOhknBwMyaadIEkNlEMYPWlIblLTTVBmkcvNVEKRltarjXTqtyXxPlEkqWKbQLVEkKGuVrTNQqeZOQqSYiGFahNnpVmynAImgOCkwNKvwVHxLrvLKLnVmJEKqAiDVhNNEmpbIVYavHnHSLvHoqkXlfAwfJkepXLUGyUWiEhfqswdEqplfnOBIbZPuLYanGVHbaaDOfiPUjFknZPNwbXkJQRMjMSJFthdvkMXhcQtOTXMbOJxZjyTvQpLaDjWFBqtZNgxphVpSUCEyqUttBunsEcOXuxCy</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Connection: close</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Potencial Buffer Overflow. El script ha terminado la conexión y mostrado un error 500, error interno del servidor.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">genero</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">FHBkWlKShpmiOJbjbRbInQNQbSFvOZoMaQNnkgKmLRRvDOnnLrbQSLupUqvlcmfEnXRZUYsIZZfXXEBmshfYGpkVQJntQgomAlOvftQyuUGOwNHgOXlFTIeGnqKurGcBGdDhvCNVUDvJlgAMBSydOUqZakGiocHTiATmxmKiRHnhZrJpAywArbalqynQhBMxisBvXpCFXMuJNFotURWfBopKCLdGyiZiXZBgblNovxbEeuWZcfXrvcLoeAMawXMTsnQfwlNgCBMgYWVCVirobFhcMukyDIVfiHIYmgpaIAkXVOKMwRixmsbNBGjpWaUBAkDYtvuhLIkFnAkcVCNxtbVqeHNhwaMFOOcXvwWpbdUVAdEXTtwKaAlxHBRrXeupgdUiLyYKrOwUNbHJqWVFrrgoCJAkTteMRWrwwFisYxQQciYnNsrWOVVkSjoJJfNGdULhXIRHOrBHJBluMnqhqJMUXyvEoNovuOCymrAyxHtmdXZYfEjAOCASrNsQCEGSsVOPfPvlDWPdSleiKbZehMFmeOjHGWTBrMBfjJLUtrAVclXhRZXMrqRbYaSYXXBOXPhWAfxhBWHZuJIhtPKUYHdoJqCLHkucAbcovsrPdEughvvLENjCiEyQoxkunADcWkbtJAtuJFoPibsSXGsDHATnnBqPiDNIXZvDYXrLTQQDSIaRoPBndrLVJKfaKjNVOOwmlLurgqCUNHYiyHFAVDXVPSNxwmiCPSVOptEKkGXCesbIeQKXQROshKOSWZVDPtrCNujbehlrsoibNXIgZTaBbRGLlJkuAMBUJfpYsXrMeFSFEaFhmlrgGxtvPQyVVevPNDADqrcYRyRxxshXOPGlRumCbOlerqSCBHPaNpeNgxLflvRGDyCxmVkHGqxFmPNeJOZsbTTXVQswXYLNeMcHDgEFNSAXdBpSaRSQCIaESZvYyBrlwJOrirCygvJQTqvmgYrTnWaGlPLsTAJIHntNTFOPnNoyeXwmcuyYUKDumBnuqOQRCJxtaoJWeByeYAaALtlekgjsjbLTSiHiGJHkvNogtORqByUKbBJjtMBUgWJshZnlcLwGVLPDXhuDdaYKkICPWyrucexycstwhKkDhQUveFeXmtJNGZfYvEhfHlFBlTtWiJybxetDECSUKimyiBnQFintKJLixHnmoOZBcIrteKtdONKoqKoEAFrFAUJJmLpQivBGLmNacllcIdNWqriXluMZFKbCUKULPukhsvnELmLAtAAxuWKPwDfqXNgZMZFfIXamDtfKgtQFNTVdvLBJpIEQvZKRZiKglAOBordJQvewQWgBseAlKIuFhstveydONuoqgGAEOqksZvmcTcdrRvmWBBhnOlmMnyoaSddDPqPyYEqCKapoMrWnxUAWNowbGmXQqvcXGTkZuUimWbBCmxaHwBafWNAOgWMshYklSjgwRZSbLvAnJMHgprKLuoejTwunwYHQvsBGpKkKjeMaoCsirdZuWFEhbCCKLoWFFvSIHQUcBLUrpWQkuMegByJaIVssqvLinkXaYSnyMLLBNlbxRflpYtVZkaqWwYahVytVdblBQLyCBSOELUvgBAZOptgkkphjtMityagMKoRBMpBSEdpNmmskfMTIJbsJajmNIIcVVelqEpPrMjSfcGBLfZIbduypTEXkIhnlVQwRRFfPTWYedAoctLGnuPouvxOsHHeikrSlltZuuPgVVRBwCaVrjHjhfgfgJEQbyYuSyTUFEkVGmHQJyBeKIakQnVwKLODqluEjbcWvaUmnGIrdvGaPtJdxnFJZMKdXXDMChfbGrxmWLNBrHOeDBCdKxDRxRsUTsCsAPlTpDhAFiPpXCqgcxHTdrTGwFlCYBQxGcjXaUsLvamPfXUZPiRHASXHmVCANYeoofHgKliTLceUGvhBLTHScxiOCyiSBxqsAblexRHXbkZdcZUonmZrDxNNsfaxfqTmWZwRGaEFmvMwREGXjhXvVTfMGAUBCWBsYrPLkXMoCeJGBPHMBSrQMUhlUrGuOrSPGKXemHjoeKuLIWqDaoUMARUIYncecdFJTNpIiGkchQdoanPYemQaZjTGOLjSDEDbpwJLpSyLpnEqt</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Connection: close</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Potencial Buffer Overflow. El script ha terminado la conexión y mostrado un error 500, error interno del servidor.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">nombre</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">IWlvfhcboyYQBiUkDSCecCsvVEYKuiHKbHSdyBuhjHxxFEethsbXLsPywhFcpeICnoASKdJKZHmotwJxigMHoLuBvfasdHdrslqvVRIBArZxwRRKrvMLCwElXKnxNsYxojaoedjoGVJVLtbhxJfwfcavfDpWIiZGNthabpmldjoWQDHWnUknDJaaRMQOYXwQuXrictSYhEHgtYHsYaysodvHuakNnmNLPGofOHBigbTEsvywKEJtyqKSQDusddgdwsMLijjydOjTOeeChhXXbhydsITQdeKxSFnxmsaNcdtWsjERZrNaGhRpAosMFnjMwrdYNvkOUiKKKOCnBsAAWOEDrvkMrwLDAXPXZZDIBaVTxvxcPPUPwFxLYOjxAaubbneiEiVfMudkYpseRPhoWGjNTRrlqhQKnxBUxOjsQgYrdkKlMppOqmsfTWQFnxSnpinATSOXLNJUHTCwmruNJSrrTjmcMbLYinxgrGhmUaCJTNdlCZjnsTTyXcobVirrcKMiCWMeHYEtNGvfYDeFtsQHdYEbsasSOZZCEYGeeZOkEAnftQfdoMtSnIEDtjJgoouZctPTjjXBXhKrLQTlGwhbutcRsZUsPFDlNIiClIwioxPKWNjnbXFEqOGOrKRSJUtyPjxkAMgMYyUjpEejMuHfdKNJWQKDQaKAHVlefiYOyaNMfSygwcTMqOiQkCaxshLdJNfuFWYYDIScaVMxlltccQJesbmIVGpDgWQMZswhbZcOiWXvBPQKxJvexRnLrOYyCSjfhTbbwWOyDMMwqrrMeqIAENWDIMqtyCnXictuJMSWMgdUEbkkmNPZMSKZRwEgVTqfqZDQiOHNhjZBpPYWsQmCqtKHojGQMbTMfVUxKLlBgkTOkEcTYKgFquoinCpHuDoRBZVLNRuXguieGVwMYcSgCiwQhRMcFypISWfQaTsTDFTgxBjhrYIaIkIljQqiadcHlSwNQvxcfkpQLDttWrTFEieCBGjIbZfWqJaQEaECdDjlnaDwueXZarMIpnVNKjrBvMoJghOwkbHbcXjwqqjkcbLoZqXyLvLddXVAvZkxDHexDibTTsFfVPxTRMHSPyQDxJglEwgJPnjbmOHsgivbxCDgbmhQEnubErOPEPYSUcZlFnHCbowDFrAavTIvnaKfgowboDlPfPXtDCVyUMcHwXcbHmcFVGlbmsZXqHbHZHAYosixDEmpuwEiGFoBtSepqwUvhFPMXVGoydIyvAEGMRufPWjYPpfdesDFYPqQRbCrJHBBmEFvGeSvqjSAKKpqRfwdndxveAibfkxhLsTdQThAkwHdXojENrKyaTCAIRoyqqKUFxpDIrGtpdbdQghLZXwVMMRRyLHuxfgwAncXjBXOktJuTQtbrpGDpZxWgNJiRufrmGKamOHPTeIxNUKYQIYaEebApGwBdwdPMIJcxPWtKmJvovdSjsactxdecYHiurTbBrBNjxJLPPQXJhKnXIaovkUYAHIfiWSKUINgFbXxEILFCpOZursYXVrpOmklJLFLcZLbXGddoSBBxPlNHiZfwwTuixXvWeoVmNlnNZyQCEESWqdZGhIJlZwZMxeLiRXUdbGyrrCdXPodbmjTdEZitHxbDfOSdYDyombsurSCDPPdWPngNYHGynwHZKqOIWbnbXDqVTyRAHwpGbXAmhyEVxvwBEoiMsfpyAIKIXOXDShcTBPiuxFyGIMvBsVJWHleEtTOseEBtHlmCjCyMFlpMVrGimiTXuUMVFTcUTAsEFEOoKZYQhSVuKEAFUjvlXyflhwMBYQeUsYUWuuAgxhjpcXdDMDuiqoCCHUeQEXZFBbVdgpwHUekbyJSDhLoAjQDekeBebFcKiApCbeBbWNeBrduZwyoSYZHRxdjwAvXYyHWmxETpJoqJZqnviTAIovyqITxMVhIAhtZkIssQjlNaeUjGWoKrVtEKUJrhVbXTNdJFxZTWvXVyjFikovIqYkWydvWoDpfWRGAciQWeJmuIJVdPLhMGsFCHKbUJiNajvamfGynqBdENmdVNuJVRaUuvYYVBkEeMtQfDSlrdEZeoaCTxBppwQfMncOgRvsgdkIxWUgmZpNmowWiINcn</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Connection: close</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Potencial Buffer Overflow. El script ha terminado la conexión y mostrado un error 500, error interno del servidor.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">telefono</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">MRbyAhiLZinGgiaYGaUumllHrJZRthhDaZJneNFMgLTeOgMxudYTRoUtJnmDyjCmbtZfFmePwRmVWXSMwvSMMBLgXKInpWVIHdZGhkfaEDRgRobOeROqmxBeMJmRPxmKPhyAxbrMEgmUbvZtZHCdViarISTtBbBjFLVxyWAGbmauCwLUeushgIJMsqikeNuWKnonifEPoHBTsHEdNvKLVPOpmOcTGcuAGTmjLLOeGrscVNoRruxMfyvmvjYVGWwHLWsddFKCdUKYAyRhNAbSooKlyXWKDjmujVKZJRUWteDQTleCEZtwRSHMDujfHJEjVIrHVEmtBMuLCOvOUOZZYpaYWVRBNJvfvftbehFZSxKYTURilAJxKGFAovqwlSsaalbxNXARXaHsTbsbMHXTJIMRnEgEwMsLeUgqGyfAnOKoVJGmOhWEiVaNLjYRZUIEqwGhkOiJYklwOKnrTUQFCkCOntRsvQyaYkeRHcqQAHVuqpcJeliqaecUhPyxgqvLuYaPIVirDxEyfhhCLaOeUZKJpSirunVrgAwCjXkSbrwieurkqkIFGJYAfkuvIKuQRYBkNFyaosXtKXJhmtjnjbpBxRMHCQnXmLIYPOkcpFxaRIODbLHYCAMxAJoeefCOuOEliZyAggRfrkDGqoZUkfZwxykDIUhCXMAZFlJLuTnyAbQXejEQSkRaCsoXbvJBLLjFThMdCoBLFWVrLdAfXyjLKAYvJGBdNgDDndWWGULlXcZexuSlvhliabJyNcMfNdCswjXFZYuAejoGUSdAXayoXfZkafvCAQStSePPCsNBvVbLXuIbMiDEUAMwaXtpPTwZXsKQnaIoBegnUTGOCEwpVjMOiSSKGfTbPyDihmMpuKSDBBeuUhhLlhxEqgQWRoDwmDEdkPoWvqOZDEbOhYLPOKPRKVXIPOhnYWSvwoxakbFgcYEXjpUAqWwsnhgYuqoTfpqujZJtnUMgGiUsNVtDsJVdGNICGVfECsRjMAsNNuXgLVkufOSHpfNuPVpJDRqfMKRaWUpoSnPUeUfiVPZxaPIcBEnlcUJXraOYdoueKhANOLqtdHmbTLhjxsAXKJbDdrnULYnUrnUKTCcyNdsuyyUSHBlOowQlisQCXLpDFGOGPNbRgJlCBwYbcAoSaSddkfByipUclwvlPlGikmYPorEVRhhcAwoLxNiQkOdDWOOMMRTpPEnVoRUZFVTAqerDMTPUbuLwpNeeIMeOTFpDWDjLgWNMEwltdbgBPTdqsvNTERRhcXkpJbnFQEXBrQAxYTeYYkCdibkTqWjqPAHRgwBXjTkKKobSsQeDNXEvEJwfKgxjdHQyunVMEdfEFpkQPLahjGUOAeaPpYPAjICMgtkJUVgPfdteuWISHRLlXosarKdHcAEvBbxfHHkgLLlFLmuIPhwOZAbpViXxQODMnLJrwbmrrWcVYrtVuMWYpxJfiBdfFVatSPawUUBbUZDcftQUomoNAwFHVUFoYdfLbaTqHGmoSSYaPEccjtmoUNmXToKKrovPZrKXfHVxeEQLUqJcMuEQsUtFXCMcmOcModmkbAFKyUUfELsxjuqjcsoTWGeEUSWJiscJFauXjyFgstotmWoQAVkIAOpvGvRIbKXTMGritNTnEhsOIMaMbTvXtivWDpitAIYlyffKkTBNfPvQIDBlpjuavnwJgmswFSnclkDojgOHrxZbmCiAUWwLSZgyRoTIvfgKQVIQRxiWjZSjZVrJicvZEkNiTUmFSZZlpwleZGdSwuBAXoSJefXoHjGGEaqhpFRNZlskipcOsbljPKEjnWaZfoApgiOCEiLqoTTovGOGaCegpYSXMqCbKNYIecuXMAiYFxMCgCnwYehIMEXSsDJmFBQcgNvyYNbYlKFtqNnDAjIOXerfeOLmOVdOnpBVmSrbqjwSFiPcqQwdeQhMwseofYEyWmZPFSPpVltsGGCrSelTbeUuipCkjPTherZrBFPpaZICHYdegqdjtwWsMnkaqSPtxTlqADUyjNGUroNoFEOPUPrUCjSrVdKYYWdoAKAlqLaplaIupSRhxuXnSGTgErSfkhghwjrTwFLPBKcAbmvbdcRDgFFCIqfr</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Connection: close</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Potencial Buffer Overflow. El script ha terminado la conexión y mostrado un error 500, error interno del servidor.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">4</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Reescribe el programa en segundo plano utilizando una verificación adecuada de la longitud de retorno. Esto requerirá recompilar el ejecutable en segundo plano.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://owasp.org/www-community/attacks/Buffer_overflow_attack">https://owasp.org/www-community/attacks/Buffer_overflow_attack</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/120.html">120</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">7</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/30001/">30001</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="10098"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">Configuración Incorrecta Cross-Domain</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>La carga de datos del navegador web puede ser posible, debido a una mala configuración de Cross Origin Resource Sharing (CORS) en el servidor web.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La configuración incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuración errónea podría ser utilizada por un atacante para acceder a datos que están disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La configuración incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuración errónea podría ser utilizada por un atacante para acceder a datos que están disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-regular-400.woff2">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-regular-400.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-regular-400.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La configuración incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuración errónea podría ser utilizada por un atacante para acceder a datos que están disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La configuración incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuración errónea podría ser utilizada por un atacante para acceder a datos que están disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap">https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.googleapis.com/css2 (display,family)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La configuración incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuración errónea podría ser utilizada por un atacante para acceder a datos que están disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La configuración incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuración errónea podría ser utilizada por un atacante para acceder a datos que están disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La configuración incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuración errónea podría ser utilizada por un atacante para acceder a datos que están disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Access-Control-Allow-Origin: *</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La configuración incorrecta de CORS en el servidor web permite solicitudes de lectura entre dominios de terceros arbitrarios, utilizando API no autenticadas en este dominio. Sin embargo, las implementaciones de los navegadores web no permiten que terceros arbitrarios lean la respuesta de las API autenticadas. Esto reduce un poco el riesgo. Esta configuración errónea podría ser utilizada por un atacante para acceder a datos que están disponibles de forma no autenticada, pero que utilizan alguna otra forma de seguridad, como la lista blanca de direcciones IP.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">8</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Asegúrese de que los datos confidenciales no estén disponibles de forma no autenticada (por ejemplo, mediante listas blancas de direcciones IP).</div>
+							<br />
+						
+							<div>Configure el encabezado HTTP &quot;Access-Control-Allow-Origin&quot; a un conjunto más restrictivo de dominios, o elimine todos los encabezados CORS por completo, para permitir que el navegador web aplique la Política del Mismo Origen (SOP) de una manera más restrictiva.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://vulncat.fortify.com/en/detail?category=HTML5&amp;subcategory=Overly%20Permissive%20CORS%20Policy">https://vulncat.fortify.com/en/detail?category=HTML5&amp;subcategory=Overly%20Permissive%20CORS%20Policy</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/264.html">264</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">14</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10098/">10098</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="90003"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">Falta atributo de integridad de recursos secundarios</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Falta el atributo de integridad en una etiqueta de script o enlace servida por un servidor externo. La etiqueta de integridad evita que un atacante que haya obtenido acceso a este servidor inyecte un contenido malicioso.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080">http://localhost:8080</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/catalogo.html">http://localhost:8080/catalogo.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/catalogo.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/catalogo.html?categoria=pinturas">http://localhost:8080/catalogo.html?categoria=pinturas</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/catalogo.html (categoria)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/cuenta.html">http://localhost:8080/cuenta.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/cuenta.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Proporcionar un atributo de integridad válido a la etiqueta.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity">https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/345.html">345</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/90003/">90003</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="30002"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">Format String Error (Error de formato de cadena)</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Un error de formato de cadena ocurre cuando los datos enviados en una cadena de entrada se interpretan y se evalúan como un comando por la aplicación.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">apellidos</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">ZAP %1!s%2!s%3!s%4!s%5!s%6!s%7!s%8!s%9!s%10!s%11!s%12!s%13!s%14!s%15!s%16!s%17!s%18!s%19!s%20!s%21!n%22!n%23!n%24!n%25!n%26!n%27!n%28!n%29!n%30!n%31!n%32!n%33!n%34!n%35!n%36!n%37!n%38!n%39!n%40!n
+</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Posible error de formato de cadena. El script cerró la conexión debido a un error de formato de cadena de Microsoft.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">genero</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">ZAP%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s
+</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Posible error de formato de cadena. El script cerró la conexión en un /%s.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">nombre</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">ZAP %1!s%2!s%3!s%4!s%5!s%6!s%7!s%8!s%9!s%10!s%11!s%12!s%13!s%14!s%15!s%16!s%17!s%18!s%19!s%20!s%21!n%22!n%23!n%24!n%25!n%26!n%27!n%28!n%29!n%30!n%31!n%32!n%33!n%34!n%35!n%36!n%37!n%38!n%39!n%40!n
+</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Posible error de formato de cadena. El script cerró la conexión debido a un error de formato de cadena de Microsoft.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/perfil">http://localhost:8080/api/clientes-web/perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/perfil ()({dni,nombre,apellidos,genero,fechaNacimiento,telefono})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">PUT</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">telefono</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">ZAP%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s%n%s
+</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Posible error de formato de cadena. El script cerró la conexión en un /%s.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">4</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Reescribe el programa en segundo plano utilizando la eliminación adecuada de cadenas de caracteres no deseados. Esto requerirá recompilar el ejecutable en segundo plano.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://owasp.org/www-community/attacks/Format_string_attack">https://owasp.org/www-community/attacks/Format_string_attack</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/134.html">134</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">6</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/30002/">30002</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-2"><a
+						id="40042"></a>
+						<div>Medio</div></th>
+					<th class="risk-2">Fuga de información de Spring Actuator</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Spring Actuator for Health está habilitado y puede revelar información confidencial sobre esta aplicación. Los Spring Actuators se pueden usar con fines de monitoreo real, pero se deben usar con precaución para no exponer demasiada información sobre la aplicación o la infraestructura que la ejecuta.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/actuator/health">http://localhost:8080/actuator/health</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/actuator/health</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">{&quot;groups&quot;:[&quot;liveness&quot;,&quot;readiness&quot;],&quot;status&quot;:&quot;UP&quot;}</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Deshabilite los Health Actuators y otros Actuators, o limítelos a usuarios administradores.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://docs.spring.io/spring-boot/api/rest/actuator/index.html#overview">https://docs.spring.io/spring-boot/api/rest/actuator/index.html#overview</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/215.html">215</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/40042/">40042</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10096"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">Divulgación de Marcas de Tiempo - Unix</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Una marca de tiempo fue revelada por la aplicación/servidor web. - Unix</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/productos">http://localhost:8080/api/productos</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/productos</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">2039847632</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>2039847632, que se evalúa como: 2034-08-22 03:20:32.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">1</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Confirmar que los datos encontrados de información sobre la marca de tiempo no son sensibles, ni se pueden usar en patrones explotables de divulgación.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://cwe.mitre.org/data/definitions/200.html">https://cwe.mitre.org/data/definitions/200.html</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/497.html">497</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10096/">10096</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="120001"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">Divulgación de información - Información en el navegador sessionStorage</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Parece que se ha almacenado información confidencial en el navegador sessionStorage. Esto puede violar PCI y la mayoría de las políticas de cumplimiento de la organización.</div>
+							<br />
+						
+							<div>Para más detalles, consulte las pestañas Cliente - esta información se estableció directamente en el navegador y, por lo tanto, no aparecerá necesariamente de esta forma en ningún mensaje HTTP(S).</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/cuenta.html#perfil">http://localhost:8080/cuenta.html#perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/cuenta.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">colorinClienteDemo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se establecieron los siguientes datos (key=value) que coinciden con el patrón de direcciones de correo electrónico: colorinClienteDemo=ataque1@prueba.com</div>
+							<br />
+						
+							<div>Tenga en cuenta que las alertas sólo se activarán una vez por cada clave de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/index.html">http://localhost:8080/index.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/index.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">colorinClienteDemo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se establecieron los siguientes datos (key=value) que coinciden con el patrón de direcciones de correo electrónico: colorinClienteDemo=ataque1@prueba.com</div>
+							<br />
+						
+							<div>Tenga en cuenta que las alertas sólo se activarán una vez por cada clave de URL.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>No guarde información sensible en el storage del navegador. </div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/359.html">359</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/120001/">120001</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-1"><a
+						id="10035"></a>
+						<div>Bajo</div></th>
+					<th class="risk-1">Strict-Transport-Security Header No Establecido</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>HTTP Strict Transport Security (HSTS) es un mecanismo de política de seguridad web mediante el cual un servidor web declara que los agentes de usuario conformes (como un navegador web) deben interactuar con él utilizando únicamente conexiones HTTPS seguras (es decir, HTTP superpuesto a TLS/SSL). HSTS es un protocolo de seguimiento de estándares del IETF y se especifica en RFC 6797.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">3</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Asegúrese de que su servidor web, servidor de aplicaciones, balanceador de carga, etc. está configurado para aplicar Strict-Transport-Security.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html</a>
+							<br />
+						
+							<a href="https://owasp.org/www-community/Security_Headers">https://owasp.org/www-community/Security_Headers</a>
+							<br />
+						
+							<a href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security</a>
+							<br />
+						
+							<a href="https://caniuse.com/stricttransportsecurity">https://caniuse.com/stricttransportsecurity</a>
+							<br />
+						
+							<a href="https://datatracker.ietf.org/doc/html/rfc6797">https://datatracker.ietf.org/doc/html/rfc6797</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/319.html">319</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">15</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10035/">10035</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="120000"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">Divulgación de información - Información en el navegador localStorage</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Se ha almacenado información en el navegador localStorage.</div>
+							<br />
+						
+							<div>Esto no es inusual o necesariamente inseguro - esta alerta informativa se ha planteado para ayudarle a obtener una mejor comprensión de lo que esta aplicación está haciendo. Para más detalles vea las pestañas de Cliente - esta información se estableció directamente en el navegador y por lo tanto no aparecerá necesariamente de esta forma en ningún mensaje HTTP(S).</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/">http://localhost:8080/</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">carritoColorin</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): carritoColorin=[]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/catalogo.html">http://localhost:8080/catalogo.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/catalogo.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">carritoColorin</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): carritoColorin=[{&quot;id&quot;:&quot;17&quot;,&quot;nombre&quot;:&quot;Brocha Tumi 2\&quot;&quot;,&quot;precio&quot;:14.4,&quot;imagen&quot;:&quot;http://localhost:8080/imagenes/0394387373.jpg&quot;,&quot;cantidad&quot;:1,&quot;stock&quot;:10}]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/catalogo.html">http://localhost:8080/catalogo.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/catalogo.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">vistaCatalogo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): vistaCatalogo=grid</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/checkout.html">http://localhost:8080/checkout.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/checkout.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">carritoColorin</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): carritoColorin=[]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/cuenta.html">http://localhost:8080/cuenta.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/cuenta.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">carritoColorin</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): carritoColorin=[]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/cuenta.html#pedidos">http://localhost:8080/cuenta.html#pedidos</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/cuenta.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">vistaCatalogo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): vistaCatalogo=grid</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/index.html">http://localhost:8080/index.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/index.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">carritoColorin</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): carritoColorin=[]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/index.html">http://localhost:8080/index.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/index.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">vistaCatalogo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): vistaCatalogo=grid</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/producto.html?id=18">http://localhost:8080/producto.html?id=18</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/producto.html (id)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">carritoColorin</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): carritoColorin=[{&quot;id&quot;:&quot;18&quot;,&quot;nombre&quot;:&quot;Brocha para Barniz Tumi 4 pulgadas de Nylon Blanco con Cerdas Sintéticas&quot;,&quot;precio&quot;:31.2,&quot;imagen&quot;:&quot;http://localhost:8080/imagenes/3243543762.jpg&quot;,&quot;cantidad&quot;:2,&quot;stock&quot;:10}]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">9</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Se trata de una alerta informativa y no es necesario actuar. </div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/359.html">359</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/120000/">120000</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="120000"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">Divulgación de información - Información en el navegador sessionStorage</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Se ha almacenado información en el navegador sessionStorage.</div>
+							<br />
+						
+							<div>Esto no es inusual o necesariamente inseguro - esta alerta informativa se ha planteado para ayudarle a obtener una mejor comprensión de lo que esta aplicación está haciendo. Para más detalles vea las pestañas de Cliente - esta información se estableció directamente en el navegador y por lo tanto no aparecerá necesariamente de esta forma en ningún mensaje HTTP(S).</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/checkout.html">http://localhost:8080/checkout.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/checkout.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">colorinPedidosDemo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): colorinPedidosDemo=[{&quot;numero&quot;:&quot;FCW-A3D17098&quot;,&quot;fecha&quot;:&quot;2026-11-29T19:05:10.148Z&quot;,&quot;estado&quot;:&quot;Pendiente&quot;,&quot;total&quot;:55.2,&quot;cantidad&quot;:3,&quot;productos&quot;:[{&quot;nombre&quot;:&quot;Brocha Tumi 2\&quot;&quot;,&quot;cantidad&quot;:1,&quot;subtotal&quot;:14.4},{&quot;nombre&quot;:&quot;Brocha para Barniz Tumi 4 pulgadas de Nylon Blanco con Cerdas Sintéticas&quot;,&quot;cantidad&quot;:1,&quot;subtotal&quot;:31.2},{&quot;nombre&quot;:&quot;Crimpeadora pelacables 195mm Dexter&quot;,&quot;cantidad&quot;:1,&quot;subtotal&quot;:9.6}],&quot;metodoPago&quot;:&quot;otras-tarjetas&quot;}]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/cuenta.html#perfil">http://localhost:8080/cuenta.html#perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/cuenta.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">colorinClienteDemo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): colorinClienteDemo=ataque1@prueba.com</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/cuenta.html#perfil">http://localhost:8080/cuenta.html#perfil</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/cuenta.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">colorinPedidosDemo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): colorinPedidosDemo=[]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/index.html">http://localhost:8080/index.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/index.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">colorinClienteDemo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): colorinClienteDemo=ataque1@prueba.com</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/index.html">http://localhost:8080/index.html</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/index.html</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">colorinPedidosDemo</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>Se han establecido los siguientes datos (key=value): colorinPedidosDemo=[{&quot;id&quot;:6,&quot;numero&quot;:&quot;FCW-A3D17098&quot;,&quot;fecha&quot;:&quot;2026-11-29T14:05:10&quot;,&quot;estado&quot;:&quot;Pendiente&quot;,&quot;estadoPago&quot;:&quot;Pendiente&quot;,&quot;metodoPago&quot;:&quot;otras-tarjetas&quot;,&quot;total&quot;:55.2,&quot;tipoComprobante&quot;:&quot;Boleta&quot;,&quot;nroComprobante&quot;:null,&quot;productos&quot;:[{&quot;nombre&quot;:&quot;Brocha Tumi 2\&quot;&quot;,&quot;cantidad&quot;:1,&quot;subtotal&quot;:14.4},{&quot;nombre&quot;:&quot;Brocha para Barniz Tumi 4 pulgadas de Nylon Blanco con Cerdas Sintéticas&quot;,&quot;cantidad&quot;:1,&quot;subtotal&quot;:31.2},{&quot;nombre&quot;:&quot;Crimpeadora pelacables 195mm Dexter&quot;,&quot;cantidad&quot;:1,&quot;subtotal&quot;:9.6}]}]</div>
+							<br />
+						
+							<div>Tenga en cuenta que esta alerta sólo se activará una vez por cada key de URL.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">5</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Se trata de una alerta informativa y no es necesario actuar. </div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/359.html">359</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%">13</td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/120000/">120000</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="10050"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">Recuperado de la Caché</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>El contenido se ha recuperado de una caché compartida. Si los datos de respuesta son sensibles, personales o específicos del usuario, esto puede resultar en la filtración de información sensible. En algunos casos, esto puede incluso resultar en que un usuario obtenga el control completo de la sesión de otro usuario, dependiendo de la configuración de los componentes de caché en uso en su entorno. Este problema se produce principalmente cuando los servidores de caché, como los &quot;proxy&quot;, están configurados en la red local. Esta configuración se encuentra típicamente en entornos corporativos o educativos, por ejemplo.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 3405427</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 3406391</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-brands-400.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 6354434</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-regular-400.woff2">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-regular-400.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-regular-400.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 5612839</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/webfonts/fa-solid-900.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 5598117</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLCz7Z1xlFQ.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 379556</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 380976</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 381940</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 410092</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2">https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">https://fonts.gstatic.com/s/poppins/v24/pxiEyp8kv8JHgFVrJJfecg.woff2</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">Age: 411056</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>La presencia de la cabecera &#39;Age&#39; indica que se está utilizando un servidor de caché compatible con HTTP/1.1.</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Válida que la respuesta no contenga información confidencial, personal o específica del usuario. Si es así, considere el uso de los siguientes encabezados de respuesta HTTP para limitar o evitar que otro usuario almacene y recupere el contenido de la memoria caché:</div>
+							<br />
+						
+							<div>Cache-Control: no-cache, no-store, must-revalidate, private</div>
+							<br />
+						
+							<div>Pragma: no-cache</div>
+							<br />
+						
+							<div>Expires: 0</div>
+							<br />
+						
+							<div>Esta configuración indica a los servidores de almacenamiento en caché compatibles con HTTP 1.0 y HTTP 1.1 que no almacenen la respuesta ni la recuperen (sin validación) de la memoria caché en respuesta a una solicitud similar.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://datatracker.ietf.org/doc/html/rfc7234">https://datatracker.ietf.org/doc/html/rfc7234</a>
+							<br />
+						
+							<a href="https://datatracker.ietf.org/doc/html/rfc7231">https://datatracker.ietf.org/doc/html/rfc7231</a>
+							<br />
+						
+							<a href="https://www.rfc-editor.org/rfc/rfc9110.html">https://www.rfc-editor.org/rfc/rfc9110.html</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"><a
+						href="https://cwe.mitre.org/data/definitions/525.html">525</a></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10050/">10050</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="10112"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">Respuesta de Gestión de Sesión Identificada</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Se ha identificado que la respuesta dada contiene un token de gestión de sesión. El campo &#39;Other Info&#39; contiene un conjunto de tokens de cabecera que pueden utilizarse en el método Header Based Session Management (gestión de sesión basado en cabecera). Si la petición se encuentra en un contexto que tiene un método Session Management establecido en &quot;Auto-Detect&quot;, esta regla cambiará la gestión de sesión para utilizar los tokens identificados.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/login">http://localhost:8080/api/clientes-web/login</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/login ()({correo,password})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">POST</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">JSESSIONID</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">JSESSIONID</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>cookie:JSESSIONID</div>
+							
+						</td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api/clientes-web/login">http://localhost:8080/api/clientes-web/login</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api/clientes-web/login ()({correo,password})</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">POST</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">JSESSIONID</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%">JSESSIONID</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%">
+							<div>cookie:JSESSIONID</div>
+							
+						</td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					
+					<td width="80%">2</td>
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%">
+							<div>Se trata de una alerta informativa y no de una vulnerabilidad, por lo que no hay nada que corregir.</div>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/">https://www.zaproxy.org/docs/desktop/addons/authentication-helper/session-mgmt-id/</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10112/">10112</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+			<table class="results">
+				<tr height="24">
+					<th width="20%" class="risk-0"><a
+						id="10104"></a>
+						<div>Informativo</div></th>
+					<th class="risk-0">User Agent Fuzzer</th>
+				</tr>
+				<tr>
+					<td width="20%">Descripción</td>
+					<td width="80%">
+							<div>Compare las diferencias en la respuesta según el fuzzeo de User Agent (por ejemplo, sitios móviles, acceso como un motor de búsqueda). Compara el código de estado de la respuesta y el hash del cuerpo de la respuesta con la respuesta original.</div>
+							
+						</td>
+				</tr>
+				<TR vAlign="top">
+					<TD colspan="2"></TD>
+				</TR>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api">http://localhost:8080/api</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">Header User-Agent</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api">http://localhost:8080/api</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">Header User-Agent</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/api">http://localhost:8080/api</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/api</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">Header User-Agent</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/css">http://localhost:8080/css</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/css</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">Header User-Agent</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.0)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+					<tr>
+						<td width="20%"
+							class="indent1">URL</td>
+						<td width="80%"><a href="http://localhost:8080/css">http://localhost:8080/css</a></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Nombre del Nodo</td>
+						<td width="80%">http://localhost:8080/css</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Método</td>
+						<td width="80%">GET</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Parámetros</td>
+						<td width="80%">Header User-Agent</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Ataque</td>
+						<td width="80%">Mozilla/4.0 (compatible; MSIE 8.0; Windows NT 6.1)</td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Evidencia</td>
+						<td width="80%"></td>
+					</tr>
+					<tr>
+						<td width="20%"
+							class="indent2">Otra información</td>
+						<td width="80%"></td>
+					</tr>
+				
+				<tr>
+					<td width="20%">Instancia</td>
+					
+					<td width="80%">Systemic</td>
+					
+					
+				</tr>
+				<tr>
+					<td width="20%">Solución</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">Referencia</td>
+					<td width="80%">
+							<a href="https://owasp.org/wstg">https://owasp.org/wstg</a>
+							
+						</td>
+				</tr>
+				<tr>
+					<td width="20%">CWE Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">WASC Id</td>
+					<td width="80%"></td>
+				</tr>
+				<tr>
+					<td width="20%">Plugin Id</td>
+					<td width="80%"><a
+						href="https://www.zaproxy.org/docs/alerts/10104/">10104</a></td>
+				</tr>
+			</table>
+			<div class="spacer"></div>
+		
+	
+
+	
+		
+			<h3>Sequence Details</h3>
+			<sup>With the associated active scan results.</sup>
+
+			
+
+			<div class="spacer-lg"></div>
+
+		
+	
+
+</body>
+</html>
+

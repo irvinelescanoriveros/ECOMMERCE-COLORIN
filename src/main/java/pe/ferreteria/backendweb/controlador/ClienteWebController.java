@@ -1,4 +1,3 @@
-
 package pe.ferreteria.backendweb.controlador;
 
 import java.security.GeneralSecurityException;
@@ -24,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import pe.ferreteria.backendweb.servicio.ClienteWebService;
+import pe.ferreteria.backendweb.servicio.ValidacionCampos;
 import pe.ferreteria.backendweb.servicio.LimiteIntentosLoginService;
 import pe.ferreteria.backendweb.servicio.LimiteRegistroService;
 
@@ -131,8 +131,8 @@ public class ClienteWebController {
         }
 
         try {
-            Map<String, Object> cuenta =
-                    clienteWebService.buscarCuentaPorCorreo(correo);
+            Map<String, Object> cuenta
+                    = clienteWebService.buscarCuentaPorCorreo(correo);
 
             String hash = (String) cuenta.get("password_hash");
 
@@ -144,8 +144,8 @@ public class ClienteWebController {
                 );
             }
 
-            int idClienteWeb =
-                    ((Number) cuenta.get("id_cliente_web")).intValue();
+            int idClienteWeb
+                    = ((Number) cuenta.get("id_cliente_web")).intValue();
 
             limiteIntentos.limpiar(correo);
 
@@ -274,8 +274,8 @@ public class ClienteWebController {
         }
 
         try {
-            Map<String, Object> perfil =
-                    clienteWebService.obtenerPerfil(((Number) id).intValue());
+            Map<String, Object> perfil
+                    = clienteWebService.obtenerPerfil(((Number) id).intValue());
 
             return ResponseEntity.ok(perfil);
 
@@ -319,7 +319,15 @@ public class ClienteWebController {
                     "El DNI debe tener 8 dígitos."
             );
         }
-
+        if (ValidacionCampos.excede(nombre, 100)
+                || ValidacionCampos.excede(apellidos, 100)
+                || ValidacionCampos.excede(genero, 30)
+                || ValidacionCampos.excede(telefono, 15)) {
+            return respuesta(
+                    HttpStatus.BAD_REQUEST,
+                    "Alguno de los datos es demasiado largo."
+            );
+        }
         if (!fecha.isEmpty()) {
             try {
                 LocalDate.parse(fecha);
@@ -380,8 +388,8 @@ public class ClienteWebController {
         }
 
         try {
-            Map<String, Object> cliente =
-                    clienteWebService.buscarClientePorDni(dni);
+            Map<String, Object> cliente
+                    = clienteWebService.buscarClientePorDni(dni);
 
             return ResponseEntity.ok(cliente);
 
@@ -403,8 +411,8 @@ public class ClienteWebController {
             return respuesta(HttpStatus.UNAUTHORIZED, "Inicia sesión.");
         }
 
-        List<Map<String, Object>> direcciones =
-                clienteWebService.listarDirecciones(
+        List<Map<String, Object>> direcciones
+                = clienteWebService.listarDirecciones(
                         ((Number) id).intValue()
                 );
 
@@ -435,7 +443,18 @@ public class ClienteWebController {
                     "Completa los campos obligatorios."
             );
         }
-
+        if (ValidacionCampos.excede(datos.etiqueta(), 50)
+                || ValidacionCampos.excede(datos.departamento(), 80)
+                || ValidacionCampos.excede(datos.provincia(), 80)
+                || ValidacionCampos.excede(datos.distrito(), 80)
+                || ValidacionCampos.excede(datos.direccion(), 180)
+                || ValidacionCampos.excede(datos.pisoDepartamento(), 80)
+                || ValidacionCampos.excede(datos.referencia(), 255)) {
+            return respuesta(
+                    HttpStatus.BAD_REQUEST,
+                    "Alguno de los datos es demasiado largo."
+            );
+        }
         clienteWebService.guardarDireccion(
                 ((Number) id).intValue(),
                 datos.etiqueta().trim(),
@@ -444,9 +463,9 @@ public class ClienteWebController {
                 datos.distrito().trim(),
                 datos.direccion().trim(),
                 datos.pisoDepartamento() == null
-                        ? "" : datos.pisoDepartamento().trim(),
+                ? "" : datos.pisoDepartamento().trim(),
                 datos.referencia() == null
-                        ? "" : datos.referencia().trim()
+                ? "" : datos.referencia().trim()
         );
 
         return respuesta(
@@ -499,6 +518,7 @@ public class ClienteWebController {
 
     // DTOs DE ENTRADA
     public record RegistroRequest(String correo, String password) {
+
     }
 
     public record PerfilRequest(
@@ -508,6 +528,7 @@ public class ClienteWebController {
             String genero,
             String fechaNacimiento,
             String telefono) {
+
     }
 
     public record DireccionRequest(
@@ -518,9 +539,11 @@ public class ClienteWebController {
             String direccion,
             String pisoDepartamento,
             String referencia) {
+
     }
 
     public record CambioPasswordRequest(
             String passwordActual, String passwordNueva) {
+
     }
 }
