@@ -17,6 +17,10 @@ El proyecto incluye un prototipo funcional de ventas en línea con simulación d
 - **Base de datos:** MySQL.
 - **Comunicación:** API REST mediante HTTP.
 - **Almacenamiento del navegador:** localStorage y sessionStorage.
+- **Comprobantes PDF:** OpenPDF.
+- **Pruebas:** JUnit 5 con Maven (`./mvnw test`).
+- **Integración continua y análisis:** GitHub Actions (pruebas Maven y CodeQL) y Dependabot.
+- **Monitoreo:** Spring Boot Actuator y registros con rotación.
 
 ## 3. Arquitectura del backend
 
@@ -72,6 +76,10 @@ Esta separación facilita el mantenimiento del código y permite distinguir las 
 - Visualización de fichas individuales de productos.
 - Carrito de compras con control de cantidades.
 - Registro, inicio y cierre de sesión.
+- Recuperación de contraseña con código de un solo uso (simulada: el código se escribe en el registro del backend, no se envía por correo).
+- Cambio de contraseña desde Mi cuenta (pestaña Seguridad) y opción de mostrar u ocultar la contraseña al escribirla.
+- Bloqueo temporal de la cuenta tras 5 intentos fallidos de inicio de sesión.
+- Límites contra abuso: máximo 5 cuentas nuevas por hora desde una misma IP y máximo 5 pedidos pendientes de pago por cliente (configurables).
 - Consulta y actualización del perfil del cliente.
 - Registro de direcciones y selección de dirección predeterminada.
 - Registro y consulta de pedidos.
@@ -79,6 +87,7 @@ Esta separación facilita el mantenimiento del código y permite distinguir las 
 - Selección de boleta o factura.
 - Simulación de aprobación o rechazo del pago.
 - Actualización del estado del pedido hasta su entrega.
+- Descarga o apertura del comprobante (boleta o factura) en PDF desde Mis pedidos, solo cuando el pago está confirmado.
 - Registro de ventas, movimientos de Kardex y descuento del inventario cuando se aprueba el pago simulado.
 
 Las categorías pueden incluir información definida en JavaScript, mientras que los productos, precios y existencias se consultan mediante el backend.
@@ -94,12 +103,16 @@ Las categorías pueden incluir información definida en JavaScript, mientras que
 | POST | `/api/clientes-web/logout` | Cerrar sesión. |
 | GET | `/api/clientes-web/perfil` | Consultar el perfil del cliente. |
 | PUT | `/api/clientes-web/perfil` | Actualizar el perfil. |
+| PUT | `/api/clientes-web/password` | Cambiar la contraseña con la sesión iniciada. |
+| POST | `/api/clientes-web/recuperar/solicitar` | Solicitar un código para recuperar la contraseña. |
+| POST | `/api/clientes-web/recuperar/confirmar` | Confirmar el código y fijar una contraseña nueva. |
 | GET | `/api/clientes-web/dni/{dni}` | Consultar datos de un cliente por DNI. |
 | GET | `/api/clientes-web/direcciones` | Consultar direcciones registradas. |
 | POST | `/api/clientes-web/direcciones` | Registrar una dirección. |
 | PUT | `/api/clientes-web/direcciones/{id}/predeterminada` | Establecer la dirección predeterminada. |
 | GET | `/api/pedidos-web` | Consultar los pedidos del cliente autenticado. |
 | POST | `/api/pedidos-web` | Registrar un pedido. |
+| GET | `/api/pedidos-web/{id}/comprobante` | Descargar el comprobante PDF de un pedido propio con pago confirmado. |
 | PUT | `/api/pedidos-web/{id}/simular-aprobacion` | Simular la aprobación del pago. |
 | PUT | `/api/pedidos-web/{id}/simular-rechazo` | Simular el rechazo del pago. |
 | PUT | `/api/pedidos-web/{id}/simular-despacho` | Simular el despacho del pedido. |
@@ -157,7 +170,10 @@ Las funciones que dependen de la API requieren que el backend y la base de datos
 
 - Los pagos no se procesan mediante una entidad financiera real.
 - El despacho y la entrega son simulados.
-- No se incluye inicio de sesión con Google ni recuperación de contraseña.
+- No se incluye inicio de sesión con Google.
+- La recuperación de contraseña es simulada: el código de seguridad se escribe en el registro del backend (línea `CORREO SIMULADO`) y no se envía por correo.
+- Los endpoints `simular-*` son solo demostrativos; en un entorno real los reemplazaría la confirmación de una pasarela de pagos.
+- La lista de pedidos no tiene paginación (trabajo futuro).
 - Las imágenes de productos son referenciales y pueden requerir recursos estáticos adicionales.
 - Las funcionalidades que dependen de datos persistentes requieren conexión con el backend y MySQL.
 
@@ -184,3 +200,29 @@ El proyecto incorpora las siguientes medidas de seguridad:
 - **Manejo de errores:** se evita exponer mensajes internos y trazas de errores en las respuestas del servidor.
 - **Análisis estático:** se configura GitHub CodeQL para analizar el código fuente.
 - **Actualización de dependencias:** se configura Dependabot para revisar semanalmente las dependencias de Maven y GitHub Actions.
+- **Contraseñas:** se guardan con PBKDF2-HMAC-SHA256 (210 000 iteraciones y sal aleatoria); nunca en texto plano.
+- **Cabeceras HTTP:** un filtro agrega Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy y Permissions-Policy.
+- **Sesión:** se renueva el identificador al iniciar sesión y caduca a los 30 minutos sin uso.
+- **Inicio de sesión:** tras 5 fallos seguidos el correo queda bloqueado 15 minutos; los mensajes de error son genéricos.
+- **Recuperación de contraseña:** código de 6 dígitos, vigente 10 minutos, de un solo uso, con máximo 5 intentos y 30 segundos entre solicitudes; nunca se devuelve por HTTP.
+- **Entradas:** consultas SQL parametrizadas, validación de formato y de largo de los datos (se rechazan con 400 los textos más largos que la columna) y recálculo de precios y stock en el servidor.
+- **Salida:** los textos se escapan al dibujar el carrito.
+- **Límites contra abuso:** 5 cuentas por hora por IP y 5 pedidos pendientes por cliente.
+- **Comprobante PDF:** solo se genera para pedidos propios con el pago confirmado; la respuesta no se guarda en caché.
+- **Prueba con OWASP ZAP:** análisis pasivo y activo, con informes en `docs/seguridad/`.
+
+Detalle completo, hallazgos y riesgos aceptados: [`docs/seguridad/informe_seguridad.md`](docs/seguridad/informe_seguridad.md).
+
+## 14. Pruebas e integración continua
+
+El proyecto tiene 43 pruebas automáticas (JUnit 5) que se ejecutan con:
+
+```
+./mvnw test
+```
+
+En GitHub, el flujo **Pruebas Maven** las ejecuta en cada `push`, y **CodeQL** analiza el código cada semana. Detalle en [`docs/pruebas/informe_pruebas.md`](docs/pruebas/informe_pruebas.md).
+
+## 15. Monitoreo y mantenimiento
+
+El backend expone `/actuator/health`, `/actuator/info` y `/actuator/metrics`, y escribe sus registros en `logs/backend-web.log` (rotación de 5 MB y 14 días). El respaldo, la restauración y la limpieza de registros usan los scripts del repositorio del sistema de escritorio, porque ambos comparten la base `bd_colorin`. Detalle en [`docs/monitoreo_mantenimiento.md`](docs/monitoreo_mantenimiento.md).
